@@ -205,12 +205,35 @@ details.tip summary{cursor:pointer;font-weight:700;color:var(--accent);font-size
 .tip p{margin:8px 0 0}.tip small{margin-top:7px}.tip b{color:var(--text)}
 .context{color:var(--muted);font-size:13px;margin:-8px 0 20px}
 @media(min-width:781px){.panel{max-height:calc(100dvh - 28px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}}
+[hidden],.detail .topics{display:none!important}
+.topics{margin-bottom:20px;margin-top:-6px}
+.topicline,#chips,#moreTopics,#topicMode,.jobTopics{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.topicline{flex-wrap:nowrap;justify-content:space-between}
+#chips{flex:1}
+.topics button,.jobTopics button{min-height:31px;padding:4px 11px;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:12px;white-space:nowrap;gap:7px;color:var(--muted)}
+.topics button b{font:11px Inter;opacity:.85}
+.topics button[aria-pressed=true],.jobTopics button[aria-pressed=true]{color:var(--accent);border-color:var(--stroke);background:var(--selected)}
+.topics button:hover,.jobTopics button:hover{border-color:var(--stroke);color:var(--text)}
+#moreTopics{margin:8px 0}
+#expand,#clearTopics{color:var(--accent);border-color:transparent;background:none}
+#topicMode{font-size:12px;color:var(--muted);gap:6px;margin-top:12px}
+#topicMode button{min-height:26px;padding:2px 8px}
+.jobTopics{margin:0 0 17px}
+.jobTopics button{font-size:11px;min-height:25px;padding:2px 8px}
+.tag.focus{color:var(--accent);background:#8c80ff13}
+@media(max-width:1100px){#chips{min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}.topicline.open #chips{flex-wrap:wrap}.topicline.open{align-items:flex-start}}
+@media(max-width:780px){.topics{margin:0 auto 15px}.topics button{font-size:11px;padding:3px 8px}.topicline{gap:2px}#expand{padding:0 4px}.tags .tag{font-size:10px}.job .sub{padding-right:18px}}
 </style></head>
 <body>
 <header><div class="wrap"><button class="brand" onclick="go(0)"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor"><circle cx="20" cy="20" r="13" stroke-width="3.3"/><ellipse cx="20" cy="20" rx="21" ry="6.3" transform="rotate(-39 20 20)" stroke-width="2.1"/><circle cx="33" cy="9" r="3" fill="#b9afff" stroke="none"/></svg>Orbit</button><nav></nav><div class="row"><button id="theme" class="icon" aria-label="Toggle theme"></button><span class="avatar" title="Local profile">ME</span></div></div></header>
-<section class="hero"><canvas aria-hidden="true"></canvas><div class="wrap"><h1></h1><p></p><div class="tools"><label class="box search"><i data-i="search"></i><input id="q" type="search" placeholder="Search roles, companies, or skills" aria-label="Search"><kbd>/</kbd></label><label class="box pick"><select id="sector" aria-label="Industry"><option value="">All industries</option><option>Tech</option><option>Finance</option><option>MedTech</option></select><i data-i="down"></i></label><label class="box pick"><select id="place" aria-label="Location"><option value="">All locations</option></select><i data-i="down"></i></label><button class="box" id="filters"></button></div></div></section>
+<section class="hero"><canvas aria-hidden="true"></canvas><div class="wrap"><h1></h1><p></p><div class="tools"><label class="box search"><i data-i="search"></i><input id="q" type="search" placeholder="Search roles, companies, or skills" aria-label="Search"><kbd>/</kbd></label><label class="box pick"><select style="max-width:155px" id="sector" aria-label="Industry"><option value="">All industries</option><optgroup label="Industry"><option>Tech</option><option>Finance</option><option>MedTech</option></optgroup><optgroup label="Add a specialty"><option value="@r">Robotics</option><option value="@ml">ML for robotics</option><option value="@a">Automation</option><option value="@h">Hardware</option><option value="@p">PCB design</option><option value="@d">Chip design</option><option value="@s">Software</option><option value="@e">Embedded & firmware</option><option value="@c">Controls</option><option value="@v">Computer vision</option><option value="@ai">AI & ML</option><option value="@l">FPGA / RTL</option><option value="@i">Analog IC</option><option value="@y">Physical design</option><option value="@t">Test & validation</option><option value="@m">Mechatronics</option><option value="@w">Power electronics</option><option value="@f">RF & telecom</option><option value="@b">Biomedical</option><option value="@q">Quant & trading</option><option value="@j">Investing</option><option value="@k">Fintech</option><option value="@pm">Operations</option></optgroup></select><i data-i="down"></i></label><label class="box pick"><select id="place" aria-label="Location"><option value="">All locations</option></select><i data-i="down"></i></label><button class="box" id="filters"></button></div></div></section>
+<section class="wrap topics" aria-label="Specialties">
+<div class="topicline"><div id="chips"></div><button id="expand" aria-controls="moreTopics" aria-expanded="false">More</button></div>
+<div id="moreTopics" hidden></div>
+<div id="topicMode" hidden><span>Match</span><button id="allOf">All selected</button><button id="oneOf">Any selected</button><button id="clearTopics">Clear</button></div>
+</section>
 <main class="wrap"><section id="feed"><div class="row between results"><span id="count" aria-live="polite"></span><label class="row"><i data-i="sort"></i><select id="sort" aria-label="Sort"><option>Curated order</option><option>Reverse order</option><option>Company A–Z</option></select></label></div><div id="list"></div></section><div><button id="back" onclick="closeDetail()">← Back to list</button><article class="panel"></article></div></main>
-<dialog><form method="dialog"><div class="row between"><h2>Filters</h2><button class="icon" value="cancel" aria-label="Close">✕</button></div><label>Education<select class="box"><option value="">Any level</option><option>Bachelor</option><option>Master</option><option>PhD</option><option>Final year</option><option>Open level</option></select></label><label>Specialty<select class="box"><option value="">Any specialty</option><option>Cardiac imaging</option><option>Data platforms</option><option>Design software</option><option>Electronics</option><option>Embedded systems</option><option>Financial indices</option><option>Fintech</option><option>Fund operations</option><option>Internet infrastructure</option><option>Investment</option><option>Macro research</option><option>Medical devices</option><option>Medical robotics</option><option>Neurotechnology</option><option>Private equity</option><option>Quant research</option><option>Robotics</option><option>Satellite communications</option><option>Software</option><option>Trading</option><option>Trading software</option></select></label><label>Duration<select class="box"><option value="">Any duration</option><option>~12 weeks</option><option>4–6 months</option><option>4–8 months</option><option>6 months</option><option>8 weeks</option><option>9 weeks</option><option>10 weeks</option><option>10–12 weeks</option><option>10+ weeks</option><option>11 weeks</option><option>12 weeks</option><option>12–14 weeks</option><option>May–Aug</option><option>Not listed</option></select></label><label>Added to Orbit<select class="box"><option value="">All batches</option><option value="23 Dec 2026">Latest 30 · Dec 23</option><option value="22 Dec 2026">Original 12 · Dec 22</option></select></label><div class="row between"><button value="clear">Reset all</button><button class="primary" value="apply">Show results</button></div></form></dialog><div id="toast" role="status" hidden></div>
+<dialog><form method="dialog"><div class="row between"><h2>Filters</h2><button class="icon" value="cancel" aria-label="Close">✕</button></div><label>Education<select class="box"><option value="">Any level</option><option>Graduate</option><option>Not specified</option><option>Bachelor</option><option>Master</option><option>PhD</option><option>Final year</option><option>Open level</option></select></label><label>Specialty<select class="box" id="focus"><option value="">All specialties</option><option value="r">Robotics</option><option value="ml">ML for robotics</option><option value="a">Automation</option><option value="h">Hardware</option><option value="p">PCB design</option><option value="d">Chip design</option><option value="s">Software</option><option value="e">Embedded & firmware</option><option value="c">Controls</option><option value="v">Computer vision</option><option value="ai">AI & ML</option><option value="l">FPGA / RTL</option><option value="i">Analog IC</option><option value="y">Physical design</option><option value="t">Test & validation</option><option value="m">Mechatronics</option><option value="w">Power electronics</option><option value="f">RF & telecom</option><option value="b">Biomedical</option><option value="q">Quant & trading</option><option value="j">Investing</option><option value="k">Fintech</option><option value="pm">Operations</option></select></label><label>Duration<select class="box" id="duration"><option value="">Any duration</option></select></label><label>Added to Orbit<select class="box"><option value="">All batches</option><option value="Engineering 150">New · Engineering 150</option><option value="23 Dec 2026">Previous 30 · Dec 23</option><option value="22 Dec 2026">Original 12 · Dec 22</option></select></label><div class="row between"><button value="clear">Reset all</button><button class="primary" value="apply">Show results</button></div></form></dialog><div id="toast" role="status" hidden></div>
 <script>
 const $=s=>document.querySelector(s)
 const paths={
@@ -228,7 +251,293 @@ moon:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z'}
 const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
 document.querySelectorAll('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i))
 // Official application pages, reviewed 23 Dec 2026. IDs stay stable when reordering.
-const jobs=[
+const fieldsByCode={
+  "r": "Robotics",
+  "ml": "ML for robotics",
+  "a": "Automation",
+  "h": "Hardware",
+  "p": "PCB design",
+  "d": "Chip design",
+  "s": "Software",
+  "e": "Embedded & firmware",
+  "c": "Controls",
+  "v": "Computer vision",
+  "ai": "AI & ML",
+  "l": "FPGA / RTL",
+  "i": "Analog IC",
+  "y": "Physical design",
+  "t": "Test & validation",
+  "m": "Mechatronics",
+  "w": "Power electronics",
+  "f": "RF & telecom",
+  "b": "Biomedical",
+  "q": "Quant & trading",
+  "j": "Investing",
+  "k": "Fintech",
+  "pm": "Operations"
+}
+const coaching={
+  "r": [
+    "Record a short ROS 2 bag from a simulated robot. Replay a run that failed and annotate the first abnormal message.",
+    "Show a working demo and explain which subsystem you owned.",
+    "Diagnosed [fault] from [N] robot runs and verified the fix on [platform]."
+  ],
+  "ml": [
+    "Use a public robotics dataset in LeRobot. Hold out entire demonstrations and compare success on familiar and unseen conditions.",
+    "Show failures alongside the best rollout. Separate teleoperation, training and evaluation in your description.",
+    "Evaluated [policy] on [N] held-out tasks and measured [X]% success under [condition]."
+  ],
+  "a": [
+    "Model a small automated station in Python or CODESYS. Simulate a missing input and check whether it returns to a known state.",
+    "Include the sequence diagram and one regression test.",
+    "Automated [workflow] and verified [N] state transitions with [tool]."
+  ],
+  "h": [
+    "Draw a system block diagram and write a bring-up checklist. Compare a predicted signal with a measured or simulated trace.",
+    "Label expected values, tolerances and the equipment used.",
+    "Validated [subsystem] against [N] electrical requirements and resolved [issue]."
+  ],
+  "p": [
+    "Create a sensor breakout in KiCad or Altium. Run electrical and layout checks and inspect the return paths.",
+    "Link a schematic and layout screenshot. Distinguish a routed design from a fabricated board.",
+    "Routed a [N]-layer [board] in [tool] and verified [constraint] using [method]."
+  ],
+  "d": [
+    "Build a small digital block in SystemVerilog. Use Yosys to compare two implementations and Verilator to check behaviour.",
+    "Include a block diagram, the testbench and a synthesis result.",
+    "Implemented [block] in RTL and compared [metric] across [N] design variants."
+  ],
+  "s": [
+    "Build a reproducible example of a bug in a small project. Add a regression test and run it in GitHub Actions.",
+    "Link the change and include the exact command to run the test.",
+    "Fixed [issue] in [project] and added [N] automated checks in [language]."
+  ],
+  "e": [
+    "Write a non-blocking sensor driver in C on a development board or simulator. Measure timing with a trace.",
+    "Name the target, bus and debugging tool. State whether you used real hardware.",
+    "Implemented [driver] on [target] and measured [X] ms latency across [N] samples."
+  ],
+  "c": [
+    "Model a simple motor in MATLAB or Python. Compare two controller settings on the same step response.",
+    "Show settling time and overshoot together, including the operating conditions.",
+    "Tuned [controller] in simulation and measured [X]% overshoot at [load]."
+  ],
+  "v": [
+    "Use OpenCV on public image sequences. Compare tracking accuracy under two lighting conditions.",
+    "Include annotated examples of failures beside the aggregate score.",
+    "Evaluated [vision method] on [N] frames and quantified [error] under [condition]."
+  ],
+  "ai": [
+    "Train a small baseline on public data. Keep the validation split fixed and measure the effect of one change.",
+    "Link the evaluation notebook and explain how you kept the test set separate.",
+    "Compared [model] with [baseline] on [N] held-out examples using [metric]."
+  ],
+  "l": [
+    "Simulate a FIFO in Verilator or Vivado. Inspect boundary conditions and backpressure in GTKWave.",
+    "Include a waveform and note whether results come from simulation or an FPGA board.",
+    "Verified [RTL block] over [N] test vectors and recorded [X] cycles of latency."
+  ],
+  "i": [
+    "Use LTspice or ngspice to simulate a small amplifier. Sweep component values and compare gain and bandwidth.",
+    "Annotate the operating point on a schematic and include a frequency response plot.",
+    "Simulated [circuit] across [N] conditions and measured [gain] at [bandwidth]."
+  ],
+  "y": [
+    "Use OpenROAD on an example digital block. Compare two floorplans while holding timing constraints constant.",
+    "Include congestion maps and specify the standard cell library used.",
+    "Compared [N] floorplans for [block] and measured a timing slack change of [X] ns."
+  ],
+  "t": [
+    "Turn one product requirement into a pass/fail test. Use pytest to run nominal, boundary and invalid cases on sample data.",
+    "Show the test matrix and a short defect report with reproduction steps.",
+    "Automated [N] verification cases for [subsystem] and reproduced [defect]."
+  ],
+  "m": [
+    "Design a small actuator fixture in CAD. Check clearance across its range of travel and vary the assembly tolerances.",
+    "Include a section view with the constraint that drove your design.",
+    "Designed [fixture] in [tool] and verified [clearance] over [travel range]."
+  ],
+  "w": [
+    "Model a low-voltage converter in LTspice. Compare simulated ripple and efficiency at three loads.",
+    "Include the load assumptions and a plot of simulated performance.",
+    "Modelled [converter] at [N] load points and quantified [metric] in simulation."
+  ],
+  "f": [
+    "Plot public S-parameter measurements in scikit-rf. Identify the useful bandwidth and document the reference impedance.",
+    "Show labelled axes, units and the measurement or simulation source.",
+    "Analysed [N] RF traces and estimated [bandwidth] for [component]."
+  ],
+  "b": [
+    "Compare a signal-processing baseline across subjects on public non-identifiable data. Explain the limits of the sample.",
+    "Use a chart with units and explain one source of error.",
+    "Compared [signal metric] across [N] recordings and documented [limitation]."
+  ],
+  "pm": [
+    "Build a milestone plan in a spreadsheet for a robotics prototype. Add dependencies, owners and a delay scenario.",
+    "Show one decision you made when a dependency slipped.",
+    "Coordinated [N] milestones across [teams] and resolved [dependency]."
+  ]
+}
+const previousTopics=["s","h b","q","s k","t b","q","r s","e a t b","j","a r t","r b m","pm","l h","l r v b","j","p h","r s b","q ai","s ai","p h r b","q","m h t","a t b s","q k","e h","pm b","ai k s","e s","j","e h","s","q","b e ai","e r","j","s b","s","q","b r","e h f","pm b","s b"]
+// Each record includes its official application URL. Numeric job IDs preserve local tracking.
+const additions=[
+["Rugged Robotics","Robotic Software Intern/Co-op","Houston, USA","Tech","Not listed","Not specified","Spring / Summer 2027","#634355","job-boards.greenhouse.io/ruggedrobotics/jobs/4730908005","Prototype construction robot software on hardware and measure its effect on layout accuracy and speed.","ROS · sensor fusion · perception · C++ · Python · firmware","Lab work, extracurricular projects and previous internships all count as hands-on experience.","r s e"],
+["Samsung Research America","Robotics Lab Intern","Mountain View, USA","Tech","6–12 months","PhD","Spring 2027","#6348a7","job-boards.greenhouse.io/samsungresearchamericainternship/jobs/8927812002","Research robot foundation models that generalise across tasks and prepare research publications.","ROS · PyTorch · reinforcement learning · imitation learning · computer vision · C++","Doctoral research placement. Experience in robot foundation models or agentic robotics is expected.","ml r ai"],
+["Atoms","Electrical Engineering Intern","San Francisco, USA","Tech","12 weeks","Bachelor / Master","Winter / Summer 2027","#0a5978","job-boards.greenhouse.io/atoms/jobs/8980582002","Design robot carrier boards and troubleshoot interfaces between vehicle electronics and sensors.","PCB · Altium · KiCad · SPI · I2C · UART","Electrical, computer or robotics engineering students. Two cohorts begin in January and late May.","p r h"],
+["Divergent","Automation Controls Engineering Intern","Torrance, USA","Tech","12 weeks","Bachelor","Summer 2027","#38418a","job-boards.greenhouse.io/dti/jobs/5393525008","Program PLC, HMI and SCADA systems for robotic manufacturing and flexible printing.","PLC · SCADA · HMI · Git · robotics","Relevant undergraduate degree in progress. Prepare examples of object-oriented programming and unit testing.","a r c"],
+["Neuralink","Digital IC Design Engineer Intern","South San Francisco, USA","MedTech","Not listed","Not specified","Dates TBD","#3e525e","job-boards.greenhouse.io/neuralink/jobs/7090489003","Implement low-power digital processing blocks in RTL for neural interfaces.","SystemVerilog · UVM · RTL · FPGA · C++ · Python","","d l b h"],
+["Agile Robots","Full-Stack Developer Intern Robotics Data Collection","Munich, Germany","Tech","Not listed","Not specified","Dates TBD","#634355","job-boards.greenhouse.io/agilerobotsse/jobs/4986680101","Debug the software behind robotic data collection stations and trace failures across the web stack.","Linux · Python · robotics","Students or recent graduates with a working full-stack project. Show how you traced a fault across the stack.","r s"],
+["Morph","Research Intern","New York, USA","MedTech","5 months","Bachelor / Master / PhD","Rolling","#934432","job-boards.greenhouse.io/morph/jobs/4463089009","Study how EEG models for prosthetic control transfer across users, devices and recording sessions.","robotics · sensors","Rolling applications. Bring an example of a real system you built and a measurement of its latency.","ml r ai c b"],
+["Rugged Robotics","Electrical Engineering Intern/Co-op","Houston, USA","Tech","Not listed","Not specified","Spring / Summer 2027","#634355","job-boards.greenhouse.io/ruggedrobotics/jobs/4724214005","Prototype electronics and write firmware that drives and communicates with construction robot subsystems.","PCB · Altium · firmware · circuits · prototyping · robotics","Lab work, extracurricular projects and previous internships all count as hands-on experience.","p r e h"],
+["DoorDash Labs","Software Engineer, Intern - Labs","San Francisco / Sunnyvale, USA","Tech","12 weeks","Bachelor / Master","Summer 2027","#934432","job-boards.greenhouse.io/doordashusa/jobs/8263774","Join a delivery robotics team working on perception, autonomy infrastructure or drone cloud services. The perception track combines vision models and lidar.","reinforcement learning · computer vision · perception · machine learning · Python · SQL","US work authorisation required. Select your preferred team on the form.","ml r v s ai"],
+["Neuralink","Analog and Mixed-Signal IC Design Engineer Intern","South San Francisco, USA","MedTech","Not listed","Not specified","Dates TBD","#3e525e","job-boards.greenhouse.io/neuralink/jobs/7565469003","Design mixed-signal blocks for implant electronics and plan how to verify their behaviour.","SystemVerilog · Verilog · simulation","","i d b h"],
+["Figure","Firmware Engineering Intern","San Jose, USA","Tech","10+ weeks","Bachelor","Winter 2027","#156151","job-boards.greenhouse.io/figureai/jobs/4601309006","Implement firmware for humanoid components and create Python tools for test and calibration.","oscilloscope · RTOS · C++ · Python · firmware · robotics","For seniors or recent graduates.","e r a s"],
+["Stack AV","Research Intern (PhD), Autonomy","Pittsburgh / remote, USA","Tech","12 weeks","PhD","Summer 2027","#6348a7","job-boards.greenhouse.io/stackav/jobs/5287594007","Research perception, tracking, localisation or planning for autonomous trucks.","PyTorch · reinforcement learning · SLAM · computer vision · perception · machine learning","Applicants must currently be in the US. Three years into a PhD is preferred. Check the US export eligibility terms before applying.","ml r v ai"],
+["AON3D","Electrical Engineering Intern","Montréal, Canada","Tech","Not listed","Bachelor","Winter 2027","#6348a7","job-boards.greenhouse.io/aon3d/jobs/4504768009","Capture schematics and lay out prototype boards for industrial additive manufacturing systems.","PCB · Altium · KiCad · soldering · embedded systems · troubleshooting","","p h"],
+["Faraday Future","Robotics Data Operator Intern","El Segundo, USA","Tech","Not listed","Bachelor / Master","Dates TBD","#634355","job-boards.greenhouse.io/faradayfuture/jobs/7828531003","Record human demonstrations and teleoperated robot trajectories used to train embodied AI models.","ROS · imitation learning · Linux · Python · robotics · sensors","Students or recent graduates with up to a year of experience. Focus on data capture and teleoperation.","r"],
+["Ai2","Research Internship, Robotics","Seattle, USA","Tech","12 weeks","PhD","Spring / Summer 2027","#0a5978","job-boards.greenhouse.io/thealleninstitute/jobs/8293641","Research robot learning and control with physics simulation and machine learning at Ai2.","machine learning · simulation · robotics","Apply by 8 January 2027 at 11 pm Pacific for spring or summer consideration. International applicants are welcome.","ml r c ai"],
+["SharkNinja","Software Test Engineering Co-op","Needham, USA","Tech","Not listed","Bachelor","May–Aug 2027","#3e525e","job-boards.greenhouse.io/sharkninjaoperatingllc/jobs/4725867006","Develop automated tests for robotic products and connect test results to product requirements.","Linux · Python · JavaScript · Java · robotics","","a r t s"],
+["Astera Labs","Hardware Design Engineer Intern","San Jose, USA","Tech","Not listed","Bachelor / Master / PhD","Dates TBD","#156151","job-boards.greenhouse.io/asteraearlycareer2027/jobs/4728560005","Capture OrCAD schematics and translate platform requirements into board designs.","PCB · OrCAD · Cadence · MATLAB · CAD · SPI","","p h"],
+["XPENG","Research Scientist Intern · VLA & Closed-Loop RL","Santa Clara, USA","Tech","Not listed","Master / PhD","Dates TBD","#156151","job-boards.greenhouse.io/xpengmotors/jobs/8975276002","Study autonomous driving policies with world models, action-conditioned video and closed-loop reinforcement learning.","PyTorch · reinforcement learning · imitation learning · machine learning · simulation · robotics","","ml v ai r"],
+["Amperesand","Firmware Intern","Singapore, Singapore","Tech","Not listed","Bachelor / Master","Dates TBD","#38418a","job-boards.greenhouse.io/amperesand/jobs/4113043009","Implement power converter firmware and evaluate timing and control behaviour.","control systems · embedded systems · Git · firmware · circuits · electronics","Check the US export eligibility terms before applying.","e w c h"],
+["Atoms","Robotics Software Engineer Intern","Pittsburgh, USA","Tech","Not listed","Bachelor / Master","Dates TBD","#0a5978","job-boards.greenhouse.io/cssmerge/jobs/8695475002","Integrate sensors and control software with robot hardware and cloud services on the Lab37 team.","ROS 2 · ROS · computer vision · sensor fusion · perception · embedded systems","","r c s e"],
+["SiTime","Co-op Engineer, Digital Verification","Ottawa, Canada","Tech","16 weeks","Not specified","Jan 2027","#634355","job-boards.greenhouse.io/sitimecorporation/jobs/4452852009","Work on ASIC verification projects with the digital design team in Ottawa.","SystemVerilog · UVM · Verilog · ASIC · CAD · Python","","t d l h"],
+["Neuralink","Electrical Test Engineer Intern","South San Francisco, USA","MedTech","Not listed","Not specified","Dates TBD","#3e525e","job-boards.greenhouse.io/neuralink/jobs/8197808003","Build board testers and continuity fixtures for the robot development team.","PCB · Altium · SPI · I2C · UART · C++","Check the US export eligibility terms before applying.","t r h a b"],
+["Rugged Robotics","Mechanical Engineering Intern/Co-op","Houston, USA","Tech","Not listed","Not specified","Spring / Summer 2027","#634355","job-boards.greenhouse.io/ruggedrobotics/jobs/4730900005","Design actuators, enclosures and wiring assemblies for autonomous construction equipment.","SolidWorks · prototyping · robotics","Lab work, extracurricular projects and previous internships all count as hands-on experience.","r m c"],
+["Atoms","AI Research Intern (PhD)","San Francisco, USA","Tech","Not listed","PhD","Dates TBD","#0a5978","job-boards.greenhouse.io/atoms/jobs/8980507002","Translate visual observations into robot actions using multimodal models for industrial settings.","PyTorch · JAX · reinforcement learning · sensor fusion · perception · C++","","ml r ai v"],
+["Amperesand","Power Electronics Control Intern","Singapore, Singapore","Tech","Not listed","Bachelor / Master / PhD","Dates TBD","#38418a","job-boards.greenhouse.io/amperesand/jobs/4249378009","Model converter control loops and compare strategies for AC/DC and DC/DC conversion.","control systems · MATLAB · Simulink · embedded systems · C++ · Python","Check the US export eligibility terms before applying.","w c h"],
+["DiDi","Research Intern, Scene Understanding and Planning","San Jose, USA","Tech","3–6 months","Master / PhD","Dates TBD","#156151","job-boards.greenhouse.io/didi/jobs/8299748","Model road scenes and predict motion to support autonomous planning on real driving datasets.","PyTorch · JAX · computer vision · sensor fusion · perception · machine learning","Full-time on site with flexible start dates.","ml v ai r"],
+["Lila Sciences","Co-op, Mechatronics Engineer","Cambridge, USA","Tech","Not listed","Not specified","Dates TBD","#245996","job-boards.greenhouse.io/lilasciences/jobs/4465068009","Integrate sensors, actuators and motion systems for automated laboratory equipment.","SolidWorks · CAD · prototyping · troubleshooting · robotics · sensors","","a m r c"],
+["Rocket Lab","Electrical Engineering Intern","Toronto, Canada","Tech","16+ weeks","Bachelor / Master / PhD","Summer 2027","#245996","job-boards.greenhouse.io/rocketlab/jobs/7990043003","Support reaction wheel and star tracker product engineering in Toronto.","CAD · soldering · Python · circuits · prototyping · electronics","Check the US export eligibility terms before applying.","h c t"],
+["Bot Auto","Intern, Deep Learning Engineer","Houston, USA","Tech","3–6 months","Master / PhD","Dates TBD","#934432","job-boards.greenhouse.io/botauto/jobs/5289440008","Benchmark deep learning models for autonomous trucking across perception, prediction and planning.","PyTorch · computer vision · perception · deep learning · Linux · C++","At least three months of full-time availability.","ml v ai r"],
+["Figure","Systems Integration Engineer Intern","San Jose, USA","Tech","10+ weeks","Bachelor / Master","Winter 2027","#156151","job-boards.greenhouse.io/figureai/jobs/4736285006","Bring up humanoid subsystems and test the interaction between electronics, firmware and software.","SPI · I2C · UART · embedded systems · Linux · Python","","r t e h"],
+["Neptune Medical","Robotics Project Management Co-op","Burlingame, USA","MedTech","6 months","Bachelor / Master","Jan–Jun 2027","#934432","job-boards.greenhouse.io/neptunemedical/jobs/4761101005","Coordinate schedules, milestones and risks for surgical robotics research and product development.","robotics","Paid placement from January through June 2027.","r pm b"],
+["Astranis","Automation & Controls Engineering Intern","San Francisco, USA","Tech","~12 weeks","Bachelor","Summer 2027","#6348a7","job-boards.greenhouse.io/astranis/jobs/4718206006","Commission automated test stations for spacecraft hardware, from panel wiring to control logic.","control systems · embedded systems · Python · circuits · prototyping · sensors","US status restrictions apply. Read the export eligibility section before applying.","a c h"],
+["Rendezvous Robotics","GNC Intern","Golden, USA","Tech","12–15 weeks","Not specified","Summer 2027","#156151","job-boards.greenhouse.io/rendezvousrobotics/jobs/4408587009","Simulate magnetic docking dynamics and evaluate guidance and control algorithms for spacecraft.","control systems · MATLAB · Simulink · C++ · Python · Git","Check the US export eligibility terms before applying.","c s"],
+["Rendezvous Robotics","Mechanical Engineering Intern","Golden, USA","Tech","12–15 weeks","Not specified","Summer 2027","#156151","job-boards.greenhouse.io/rendezvousrobotics/jobs/4408601009","Prototype docking interfaces and study heat management around onboard electronics.","SolidWorks · CAD · prototyping · robotics · electronics · sensors","Check the US export eligibility terms before applying.","m h"],
+["Figure","Special Projects Intern","San Jose, USA","Tech","10+ weeks","Master / PhD","Winter 2027","#156151","job-boards.greenhouse.io/figureai/jobs/4694889006","Build repeatable humanoid behaviours and maintain software for public robot demonstrations.","machine learning · motion planning · Linux · Python · troubleshooting · robotics","","r s c"],
+["Figure","Mechanical Engineer Intern","San Jose, USA","Tech","Not listed","Bachelor / Master","Winter 2027","#156151","job-boards.greenhouse.io/figureai/jobs/4303098006","Design humanoid parts in CAD and validate prototype behaviour under mechanical loads.","MATLAB · CAD · Python · simulation · robotics · sensors","Check the end-of-2026 or 2027 degree completion window.","r m"],
+["Figure","Integration & Test - Mechanical Engineering Intern","San Jose, USA","Tech","Not listed","Bachelor / Master","Winter 2027","#156151","job-boards.greenhouse.io/figureai/jobs/4726631006","Build actuator test stands, fixtures and drivelines to validate robot assemblies.","MATLAB · CAD · Python · simulation · robotics · sensors","Check the end-of-2026 or 2027 degree completion window.","r m t"],
+["Figure","Developer Productivity Intern","San Jose, USA","Tech","Not listed","Final year","Summer 2027","#156151","job-boards.greenhouse.io/figureai/jobs/4736955006","Improve development tools and environments for engineers building humanoid robots.","Linux · C++ · Python · Rust · firmware · robotics","For students within a year of graduation or recent graduates.","s r"],
+["Pronto","Autonomous Systems Intern · Diagnostics","Nova Lima, Brazil","Tech","Not listed","Bachelor","Dates TBD","#156151","job-boards.greenhouse.io/pronto/jobs/8982039002","Diagnose faults in autonomous haulage vehicles using fleet logs and sensor checks.","ROS · computer vision · control systems · embedded systems · Linux · C++","At least five semesters completed and twelve months of study remaining.","r e t"],
+["STARK","Systems Engineer Intern","Munich, Germany","Tech","Not listed","Bachelor / Master","Dates TBD","#6348a7","job-boards.greenhouse.io/skdse/jobs/5047261101","Integrate subsystems and help validate engineering requirements with a multidisciplinary team.","MATLAB · Simulink · C++ · Python · robotics","","h t"],
+["Fanatics Collectibles","Manufacturing Automation & Controls Intern","Sunnyvale, USA","Tech","Not listed","Not specified","Summer 2027","#934432","job-boards.greenhouse.io/fanaticscollectibles/jobs/4507793009","Support production line maintenance and integrate detection systems into manufacturing equipment.","control systems · troubleshooting · electronics · sensors","","a c"],
+["DMC","Automation Engineer Intern · UW Seattle","Seattle, USA","Tech","Not listed","Bachelor","Summer 2027","#0a5978","job-boards.greenhouse.io/dmcengineering_campus/jobs/5508378008","Develop industrial automation software for control and manufacturing applications.","Python · LabVIEW · troubleshooting","For current juniors graduating in 2028.","a c s"],
+["Astera Labs","ATE Engineer Intern","San Jose, USA","Tech","Not listed","Bachelor / Master / PhD","Dates TBD","#156151","job-boards.greenhouse.io/asteraearlycareer2027/jobs/4731409005","Translate semiconductor specifications into automated test plans and check test hardware.","SPI · I2C · UART · embedded systems · Linux · C++","","t d a h"],
+["Muon Space","Spacecraft Test Engineering Intern","San Jose, USA","Tech","Not listed","Bachelor / Master","Summer 2027","#634355","job-boards.greenhouse.io/muonspace/jobs/5256288007","Improve satellite test stations and simplify how technicians run and document tests.","MATLAB · Simulink · RF · C++ · Python · data analysis","Check the US export eligibility terms before applying.","t h a"],
+["Mesh Optical Technologies","Associate Electrical Engineer (Intern / Co-Op)","Gardena, USA","Tech","Not listed","Bachelor","Dates TBD","#6348a7","job-boards.greenhouse.io/meshopticaltechnologies/jobs/4134735009","Lay out multilayer test boards in Altium and validate electrical behaviour with lab instruments.","PCB · Altium · oscilloscope · robotics · electronics","","p h t"],
+["Rocket Lab","Electrical Engineering Intern","Long Beach, USA","Tech","12+ weeks","Bachelor / Master / PhD","Summer 2027","#245996","job-boards.greenhouse.io/rocketlab/jobs/7990683003","Develop and evaluate spacecraft avionics hardware with the Long Beach engineering team.","Verilog · VHDL · PCB · Altium · C++ · Python","Check the US export eligibility terms before applying.","p h t"],
+["Lightmatter","Electrical Engineering Intern","Boston, USA","Tech","Not listed","Bachelor","Summer 2027","#6348a7","job-boards.greenhouse.io/lightmatter/jobs/5473816008","Bring up assembled boards in Boston and automate measurements for photonic computing systems.","PCB · Python · electronics","Check the US export eligibility terms before applying.","t h a"],
+["Anduril","Electrical Engineer Intern","Atlanta, USA","Tech","Not listed","Bachelor / Master","Summer 2027","#245996","job-boards.greenhouse.io/andurilindustries/jobs/5148101007","Prototype electronics and isolate failures that cross the boundary between hardware and firmware.","PCB · Altium · computer vision · sensor fusion · SPI · I2C","You must return to your studies after the placement. Check the US export eligibility terms before applying.","p h e"],
+["Muon Space","Electrical Engineering Intern","San Jose, USA","Tech","Not listed","Bachelor / Master / PhD","Summer 2027","#634355","job-boards.greenhouse.io/muonspace/jobs/5255112007","Develop spacecraft electronics or firmware and improve the test setup used to qualify it.","Altium · KiCad · C++ · Python · firmware · electronics","Check the junior or senior enrolment conditions on the form. Check the US export eligibility terms before applying.","p h e t"],
+["Freeform","Electrical Engineering Intern","Los Angeles, USA","Tech","Not listed","Bachelor / Master / PhD","Spring 2027","#934432","job-boards.greenhouse.io/freeformfuturecorp/jobs/7982398003","Simulate circuits and validate electronic assemblies for metal additive manufacturing during the spring term.","FPGA · PCB · control systems · firmware · simulation · prototyping","","p h t"],
+["Lightmatter","Electrical Engineering Intern","Mountain View, USA","Tech","Not listed","Bachelor","Summer 2027","#6348a7","job-boards.greenhouse.io/lightmatter/jobs/5479814008","Automate board and system tests in Mountain View and analyse lab measurements from new assemblies.","PCB · Python · electronics","Check the US export eligibility terms before applying.","t h a"],
+["Peak Energy","Electrical Design Engineer Intern","Burlingame, USA","Tech","Not listed","Bachelor","Spring 2027","#634355","job-boards.greenhouse.io/peakenergy/jobs/5272533007","Select components and develop schematics for energy storage systems, then validate designs on the bench.","oscilloscope · firmware · circuits · simulation · prototyping · electronics","","h w"],
+["Spaceium","Electrical Intern","Ottawa, Canada","Tech","Not listed","Bachelor / Master","Summer 2027","#245996","job-boards.greenhouse.io/spaceium/jobs/4475283009","Create avionics schematics, lay out circuit boards and integrate spacecraft wiring during the summer term.","PCB · Altium · KiCad · embedded systems · C++ · Python","","p h"],
+["Varda Space Industries","Avionics Engineering Internship","El Segundo, USA","Tech","Not listed","Bachelor","Summer 2027","#0a5978","job-boards.greenhouse.io/vardaspace/jobs/8010158003","Own custom avionics boards from schematic capture to tests of analogue and digital interfaces.","PCB · Altium · Python · electronics · sensors","Check the US export eligibility terms before applying.","p h e"],
+["Planet","Intern, Electrical Engineer","San Francisco, USA","Tech","10 weeks","Bachelor / Master","Summer 2027","#0a5978","job-boards.greenhouse.io/planetlabs/jobs/8458174","Design circuit boards and capture schematics for satellite subsystems in San Francisco.","PCB · soldering · embedded systems · Python · data analysis","Hybrid with three days per week in San Francisco. Check the US export eligibility terms before applying.","p h"],
+["Planet","Intern, RF Engineer","San Francisco, USA","Tech","10 weeks","Bachelor","Summer 2027","#0a5978","job-boards.greenhouse.io/planetlabs/jobs/8458221","Evaluate onboard and ground communication hardware, including radios, modems and antennas.","FPGA · PCB · SPICE · MATLAB · Simulink · RF","Check the US export eligibility terms before applying.","f h"],
+["BETA Technologies","Electrical, Battery & Propulsion Systems Internships","South Burlington, USA","Tech","Not listed","Bachelor / Master","Summer 2027","#38418a","job-boards.greenhouse.io/summer2027/jobs/4399919009","Choose an electric aircraft track covering battery systems, propulsion or airborne electronics.","PCB · SolidWorks · MATLAB · Simulink · CAD · Python","","w h p"],
+["Castelion","Electrical Engineering Intern - Spring/","Torrance, USA","Tech","Not listed","Bachelor / Master","Spring / Summer 2027","#156151","job-boards.greenhouse.io/castelioncorporation/jobs/4417146009","Develop circuit boards that connect processors and sensors with analogue and digital interfaces.","PCB · MATLAB · RF · SPI · I2C · C++","Check the US export eligibility terms before applying.","p h"],
+["SpaceX","Silicon Engineering Internship/Co-op","Multiple sites, USA","Tech","12+ weeks","Bachelor / Master","Summer 2027","#0a5978","job-boards.greenhouse.io/spacex/jobs/8621763002","Join the summer silicon team for chip development and hardware engineering projects.","Verilog · VHDL · ASIC · SPICE · C++ · Python","At least three months of project or engineering experience. Check the US export eligibility terms before applying.","d h"],
+["Astera Labs","Digital Design Engineering Intern","San Jose, USA","Tech","Not listed","Bachelor / Master / PhD","Dates TBD","#156151","job-boards.greenhouse.io/asteraearlycareer2027/jobs/4731407005","Translate block specifications into synthesizable RTL and review digital logic changes.","SystemVerilog · Verilog · VHDL · RTL · ASIC · FPGA","","d l h"],
+["DensityAI","Technical Intern","Mountain View, USA","Tech","Not listed","Bachelor / Master / PhD","Summer / Fall 2027","#156151","job-boards.greenhouse.io/densityai/jobs/4435621009","Explore AI accelerator architecture and the software stack used to run workloads on custom silicon.","SystemVerilog · Verilog · RTL · FPGA · C++ · Python","Check the US export eligibility terms before applying.","d s h"],
+["SK hynix memory solutions","ECC Design Engineering Intern","San Jose, USA","Tech","6 months","Bachelor / Master","Dates TBD","#245996","job-boards.greenhouse.io/skhynixmemorysolutionsamericainc/jobs/4531669009","Run FPGA experiments and collect performance data for memory controller engineering.","SystemVerilog · Verilog · RTL · ASIC · FPGA · machine learning","","l t h"],
+["Astera Labs","Design Architecture Engineer Intern","San Jose, USA","Tech","Not listed","Bachelor / Master / PhD","Dates TBD","#156151","job-boards.greenhouse.io/asteraearlycareer2027/jobs/4731413005","Turn protocol and product requirements into architecture documents for chip blocks and interfaces.","SystemVerilog · RTL · ASIC · FPGA · embedded systems · Linux","","d h"],
+["Astera Labs","Design Engineering Intern (CCE2)","San Jose, USA","Tech","Not listed","Not specified","Dates TBD","#156151","job-boards.greenhouse.io/asteraearlycareer2027/jobs/4727655005","Translate interface and microarchitecture requirements into digital chip designs.","SystemVerilog · Verilog · VHDL · RTL · FPGA · Linux","","d l h"],
+["SK hynix memory solutions","Embedded Software Engineer Intern","San Jose, USA","Tech","6 months","Bachelor / Master","Dates TBD","#245996","job-boards.greenhouse.io/skhynixmemorysolutionsamericainc/jobs/4504499009","Develop embedded software that validates storage system-on-chip hardware throughout development.","FPGA · machine learning · C++ · Python · Rust · firmware","","e d s h"],
+["Astera Labs","Design Verification Engineer Intern","San Jose, USA","Tech","Not listed","Not specified","Dates TBD","#156151","job-boards.greenhouse.io/asteraearlycareer2027/jobs/4722012005","Build simulation tests around specifications for semiconductor connectivity products.","SystemVerilog · UVM · Verilog · RTL · Linux · C++","","t d l h"],
+["Astera Labs","Advanced DV Engineer Intern","San Jose, USA","Tech","Not listed","Bachelor / Master / PhD","Dates TBD","#156151","job-boards.greenhouse.io/asteraearlycareer2027/jobs/4731412005","Write reusable UVM testbench components and verification sequences for digital interfaces.","SystemVerilog · UVM · Verilog · RTL · ASIC · FPGA","","t d l h"],
+["Lightmatter","Analog Engineering Intern","Boston / Mountain View, USA","Tech","Not listed","Graduate","Summer 2027","#6348a7","job-boards.greenhouse.io/lightmatter/jobs/5475081008","Use Cadence Virtuoso to study analogue circuits for optical interconnects.","Verilog · Cadence · Virtuoso · MATLAB · Python · circuits","Graduate engineering enrolment required. Check the US export eligibility terms before applying.","i d h"],
+["Ambiq","Analog Summer Intern","Austin, USA","Tech","Not listed","Bachelor / Master / PhD","Dates TBD","#156151","job-boards.greenhouse.io/ambiqmicroinc/jobs/4469543009","Simulate transistor-level circuits and compare performance across process, voltage and temperature corners.","Cadence · Virtuoso · SPICE · MATLAB · Python · circuits","","i d h"],
+["Samsung Semiconductor","Intern, RF Analog Circuit Design Engineer","San Jose, USA","Tech","Not listed","PhD","Dates TBD","#6348a7","job-boards.greenhouse.io/samsungsemiconductor/jobs/8213439003","Design analogue and mixed-signal building blocks for RF integrated circuits.","SystemVerilog · Cadence · Virtuoso · RF · Python · circuits","Apply by 22 February 2027.","i d f h"],
+["Astera Labs","AMS Digital Design Engineer Intern","San Jose, USA","Tech","Not listed","Not specified","Dates TBD","#156151","job-boards.greenhouse.io/asteraearlycareer2027/jobs/4739915005","Model and characterise mixed-signal blocks such as clock loops and data converters.","Verilog · PCB · MATLAB · RF · C++ · Python","","i d h"],
+["Samsung Semiconductor","Intern, Serdes Analog Design Engineer","San Jose, USA","Tech","Not listed","PhD","Dates TBD","#6348a7","job-boards.greenhouse.io/samsungsemiconductor/jobs/8197312003","Investigate clock distribution for a 224 Gbps serial link and evaluate high-speed analogue design choices.","Verilog · Cadence · MATLAB · Python · signal processing · circuits","Apply by 18 February 2027. Completed master’s required for PhD candidates.","i d h"],
+["Lightmatter","Analog Engineering Intern","Mountain View, USA","Tech","Not listed","Not specified","Summer 2027","#6348a7","job-boards.greenhouse.io/lightmatter/jobs/5473749008","Design and lay out analogue subcircuits in the Mountain View photonics team.","circuits","Electrical engineering with previous analogue design and layout coursework. Check the US export eligibility terms before applying.","i d h"],
+["SpaceX","Silicon Engineering Internship/Co-op","Multiple sites, USA","Tech","12+ weeks","Bachelor / Master","Spring 2027","#0a5978","job-boards.greenhouse.io/spacex/jobs/8636134002","Join the spring silicon team to gain experience with chip engineering and supporting software.","Verilog · VHDL · ASIC · SPICE · C++ · Python","Check the US export eligibility terms before applying.","d h"],
+["Ambiq","Physical Design Summer Intern","Austin, USA","Tech","Not listed","Bachelor / Master","Dates TBD","#156151","job-boards.greenhouse.io/ambiqmicroinc/jobs/4469598009","Work on SoC floorplans, placement, clock trees and routing for low-power silicon.","Verilog · VHDL · RTL · ASIC · Linux · Python","","d y h"],
+["Astera Labs","Physical Design Engineer Intern","San Jose, USA","Tech","Not listed","Not specified","Dates TBD","#156151","job-boards.greenhouse.io/asteraearlycareer2027/jobs/4727569005","Take a chip block from RTL through synthesis and physical sign-off in San Jose.","RTL · ASIC · Cadence · CAD · Linux · Python","","y d h"],
+["Astera Labs","DFT Engineering Intern","San Jose, USA","Tech","Not listed","Not specified","Dates TBD","#156151","job-boards.greenhouse.io/asteraearlycareer2027/jobs/4728387005","Implement design-for-test structures and evaluate how thoroughly manufacturing faults can be detected.","SystemVerilog · Verilog · RTL · Linux · C++ · Python","","t d h"],
+["Astera Labs","Physical Design Engineer Intern (Toronto)","Toronto, Canada","Tech","Not listed","Bachelor / Master","Dates TBD","#156151","job-boards.greenhouse.io/asteraearlycareer2027/jobs/4731401005","Run the Toronto team’s chip implementation flow and check timing constraints and netlists.","RTL · ASIC · CAD · Linux · C++ · Python","","y d h"],
+["HPR","FPGA Engineering Intern","Needham, USA","Finance","Not listed","Bachelor / Master","Summer 2027","#156151","job-boards.greenhouse.io/hyannisportresearch/jobs/7822801003","Work with mentors on FPGA engineering for low-latency financial infrastructure.","SystemVerilog · Verilog · VHDL · RTL · FPGA · embedded systems","GPA of at least 3.0 on a four-point scale. No employment sponsorship.","l h k"],
+["Rocket Lab","Electrical Engineering Intern","Pasadena, USA","Tech","12+ weeks","Bachelor / Master / PhD","Summer 2027","#245996","job-boards.greenhouse.io/rocketlab/jobs/7998598003","Support the electrical engineering team in Pasadena with spacecraft hardware development and testing.","FPGA · SPICE · control systems · soldering · firmware · troubleshooting","Check the US export eligibility terms before applying.","h t"],
+["Castelion","Embedded Software Engineering Intern - Spring/","Torrance, USA","Tech","Not listed","Bachelor / Master","Spring / Summer 2027","#156151","job-boards.greenhouse.io/castelioncorporation/jobs/4386047009","Develop low-level firmware and device interfaces for airborne embedded systems.","SPI · I2C · UART · RTOS · embedded systems · C++","Check the US export eligibility terms before applying.","e s"],
+["Freeform","Software Engineering Intern","Los Angeles, USA","Tech","Not listed","Bachelor / Master / PhD","Summer 2027","#934432","job-boards.greenhouse.io/freeformfuturecorp/jobs/7872198003","Build production software with mechanical and control engineers for automated metal printing.","FPGA · Linux · C++ · Rust · robotics","","s a c"],
+["SharkNinja","Engineering & Technology Intern","Needham, USA","Tech","Not listed","Bachelor / Master / PhD","May–Aug 2027","#3e525e","job-boards.greenhouse.io/sharkninjaoperatingllc/jobs/4713857006","Explore summer engineering tracks in product electronics and advanced electrical design.","PCB · Altium · SLAM · control systems · MATLAB · CAD","","h e"],
+["Neuralink","Electrical Engineer Intern, Implant Embedded Systems","Austin / South San Francisco, USA","MedTech","Not listed","Not specified","Dates TBD","#3e525e","job-boards.greenhouse.io/neuralink/jobs/7702527003","Design implant electronics boards and integrate custom silicon from component selection through bring-up.","FPGA · PCB · Altium · KiCad · SolidWorks · CAD","","p e h b"],
+["Rocket Lab","Ground Systems Engineering Intern","Stennis Space Center, USA","Tech","12+ weeks","Bachelor / Master / PhD","Summer 2027","#245996","job-boards.greenhouse.io/rocketlab/jobs/8007202003","Support ground infrastructure for engine tests at Stennis Space Center.","SolidWorks · MATLAB · CAD · C++ · Python · robotics","Check the US export eligibility terms before applying.","h t"],
+["DoorDash Labs","Mechanical Engineering, Intern - Labs","Oakland, USA","Tech","Not listed","Bachelor / Master","Summer 2027","#934432","job-boards.greenhouse.io/doordashusa/jobs/8313401","Model delivery robot assemblies, make manufacturing drawings and present prototypes for review.","SolidWorks · CAD · simulation · prototyping · robotics","Check the graduation window and prior experience limit.","m r s"],
+["Neuralink","Manufacturing Intern, Surgery & Robot Hardware","South San Francisco, USA","MedTech","Not listed","Bachelor","Dates TBD","#3e525e","job-boards.greenhouse.io/neuralink/jobs/7666761003","Improve assembly and testing processes for surgical robot components.","SolidWorks · CAD · data analysis · robotics","","r m t b"],
+["Neuralink","Mechanical Engineering Intern · Surgical Robotics","South San Francisco, USA","MedTech","Not listed","Not specified","Dates TBD","#3e525e","job-boards.greenhouse.io/neuralink/jobs/6514169003","Work on mechanical engineering projects for surgical robotics and validate prototypes.","SolidWorks · CAD · prototyping · robotics","At least six months of applied experience beyond coursework.","r m b"],
+["Neuralink","Firmware Intern · Surgical Robotics","South San Francisco, USA","MedTech","Not listed","Not specified","Dates TBD","#3e525e","job-boards.greenhouse.io/neuralink/jobs/6648992003","Optimise embedded software for robotic surgery and modernise legacy firmware.","SPI · I2C · UART · embedded systems · Linux · C++","","e r s b"],
+["Neuralink","Robot Optics Intern","Austin / South San Francisco, USA","MedTech","Not listed","Not specified","Dates TBD","#3e525e","job-boards.greenhouse.io/neuralink/jobs/6576326003","Simulate optical assemblies and verify imaging performance on surgical robots.","CAD · data analysis · simulation · robotics","","r v h b"],
+["DoorDash Labs","Drone Operations, Intern - Labs","San Francisco, USA","Tech","12 weeks","Bachelor / Master","Summer 2027","#934432","job-boards.greenhouse.io/doordashusa/jobs/8312381","Review drone mission logs and support field teams troubleshooting delivery flights.","robotics","","r t"],
+["Planet","Intern, Geometric Software Engineer","San Francisco, USA","Tech","10 weeks","Bachelor / Master","Summer 2027","#0a5978","job-boards.greenhouse.io/planetlabs/jobs/8458485","Develop geometric software for satellite imagery and check spatial alignment.","Linux · Python","Check the US export eligibility terms before applying.","v s"],
+["DoorDash Labs","Electrical Engineer, Intern - Labs","Oakland, USA","Tech","Not listed","Bachelor / Master","Summer 2027","#934432","job-boards.greenhouse.io/doordashusa/jobs/8274095","Own a delivery hardware project from schematic design to bring-up, with options including onboard charging.","Altium · KiCad · C++ · Python · firmware · circuits","Check eligibility for US work and the graduation window.","p r h w"],
+["Lightmatter","Design Verification, Intern","Mountain View, USA","Tech","Not listed","Graduate","Summer 2027","#6348a7","job-boards.greenhouse.io/lightmatter/jobs/5474684008","Develop UVM verification environments for subsystems that combine photonics, digital and analogue design.","SystemVerilog · UVM · C++ · Python · Git · simulation","Graduate engineering enrolment required. Check the US export eligibility terms before applying.","t d l h"],
+["Lightmatter","Chip Architecture Intern","Boston / Mountain View, USA","Tech","Not listed","PhD","Summer 2027","#6348a7","job-boards.greenhouse.io/lightmatter/jobs/5468924008","Model optical devices at system level and measure sensitivity to control and thermal parameters.","SystemVerilog · MATLAB · Python · firmware · simulation · electronics","Check the US export eligibility terms before applying.","d h"],
+["Astera Labs","Hardware Electrical Validation Intern","San Jose, USA","Tech","Not listed","Not specified","Dates TBD","#156151","job-boards.greenhouse.io/asteraearlycareer2027/jobs/4740145005","Bring up connectivity boards and check electrical behaviour against a validation plan.","ASIC · data analysis · firmware · troubleshooting · electronics","","t h"],
+["Ambiq","Validation Summer Intern","Austin, USA","Tech","Not listed","Bachelor / Master","Dates TBD","#156151","job-boards.greenhouse.io/ambiqmicroinc/jobs/4469618009","Combine embedded firmware and automated regression tests to characterise timing devices.","SPI · I2C · UART · embedded systems · Linux · C++","","t a e h"],
+["Astera Labs","Electrical Validation Engineer Intern","San Jose, USA","Tech","Not listed","Not specified","Dates TBD","#156151","job-boards.greenhouse.io/asteraearlycareer2027/jobs/4724534005","Run repeatable lab measurements and document electrical validation results.","MATLAB · Linux · C++ · Python · Git · data analysis","","t h"],
+["Astera Labs","Hardware Lab Engineer Co-op","San Jose, USA","Tech","Not listed","Bachelor / Master","Spring / Fall","#156151","job-boards.greenhouse.io/asteraearlycareer2027/jobs/4729020005","Program and troubleshoot assembled boards in the lab during a spring or autumn co-op.","Cadence · C++ · Python · Java · firmware · troubleshooting","","h t"],
+["SiTime","Intern, Validation and Software","Tempe, USA","Tech","Not listed","Bachelor / Graduate","Dates TBD","#634355","job-boards.greenhouse.io/sitimecorporation/jobs/4452953009","Develop high-speed PCB schematics and automate the collection of timing measurements in Python.","PCB · SPI · I2C · UART · Python · LabVIEW","","p a h t"],
+["Divergent","Engineering Intern","Torrance, USA","Tech","12 weeks","Bachelor / Master","Summer 2027","#38418a","job-boards.greenhouse.io/divergent/jobs/5350151008","Prototype parts and develop automation or simulation workflows for robot-assisted manufacturing.","SolidWorks · control systems · MATLAB · CAD · C++ · Python","Check the US export eligibility terms before applying.","a m r"],
+["Path Robotics","Manufacturing Design Engineering Internship","Columbus, USA","Tech","Not listed","Not specified","Spring 2027","#156151","job-boards.greenhouse.io/pathrobotics/jobs/8911569002","Prepare customer CAD models for automated robotic welding and resolve geometry issues.","SolidWorks · CAD · robotics","Check the US export eligibility terms before applying.","r m a"],
+["Astera Labs","Applied AI Engineer Intern (Silicon Engineering)","San Jose, USA","Tech","Not listed","Not specified","Dates TBD","#156151","job-boards.greenhouse.io/asteraearlycareer2027/jobs/4727602005","Prototype retrieval tools that help semiconductor engineers navigate technical information.","ASIC · machine learning · deep learning · CAD · Python · prototyping","","ai s"],
+["Astera Labs","AMS Design Verification Engineer Intern","San Jose, USA","Tech","Not listed","Bachelor / Master","Dates TBD","#156151","job-boards.greenhouse.io/asteraearlycareer2027/jobs/4743360005","Verify behavioural models of clock recovery circuits and converters with targeted simulation scenarios.","Verilog · RTL · ASIC · MATLAB · Simulink · RF","","i d t h"],
+["Astera Labs","Digital Design Engineer Intern (Toronto)","Toronto, Canada","Tech","Not listed","Bachelor / Master","Dates TBD","#156151","job-boards.greenhouse.io/asteraearlycareer2027/jobs/4731399005","Implement and review Verilog modules for digital IP with the Toronto team.","SystemVerilog · Verilog · RTL · ASIC · Linux · C++","","d l h"],
+["Astera Labs","Emulation Engineering Intern","San Jose, USA","Tech","Not listed","Bachelor / Master / PhD","Dates TBD","#156151","job-boards.greenhouse.io/asteraearlycareer2027/jobs/4731394005","Combine RTL, firmware and host software into repeatable emulation workloads.","SystemVerilog · RTL · ASIC · FPGA · embedded systems · Linux","","d l t h"],
+["Lightmatter","Systems Engineering, Intern","Mountain View, USA","Tech","Not listed","Not specified","Summer 2027","#6348a7","job-boards.greenhouse.io/lightmatter/jobs/5473822008","Model optical hardware in SolidWorks and evaluate assembly tolerances.","SolidWorks · CAD · prototyping","Check the US export eligibility terms before applying.","m h"],
+["Lightmatter","Laser Development Intern","Mountain View, USA","Tech","Not listed","PhD","Summer 2027","#6348a7","job-boards.greenhouse.io/lightmatter/jobs/5506048008","Bring up optical engines and tune control algorithms for laser hardware.","Python · firmware · electronics","Check the US export eligibility terms before applying.","h c t"],
+["Lightmatter","Physical Design, Intern","Boston, USA","Tech","Not listed","Master / PhD","Summer 2027","#6348a7","job-boards.greenhouse.io/lightmatter/jobs/5481668008","Automate stages of the physical design workflow for photonic computing hardware.","Python · Tcl","Check the US export eligibility terms before applying.","y d a h"],
+["Peak Energy","Systems Integration and Test Engineer Intern","Burlingame, USA","Tech","Not listed","Bachelor / Master","Summer 2027","#634355","job-boards.greenhouse.io/peakenergy/jobs/5272567007","Run summer hardware-in-the-loop tests on battery management systems and inverters.","Python · firmware · simulation · prototyping · troubleshooting · electronics","","t a w h"],
+["Lunar Energy","Power Electronics Test Intern","Mountain View, USA","Tech","Not listed","Bachelor / Master / PhD","Dates TBD","#0a5978","job-boards.greenhouse.io/lunarenergy/jobs/6220078004","Measure inverter and battery efficiency and support electrical compliance tests.","C++ · Python · data analysis · firmware · electronics","","w t h"],
+["Peak Energy","Systems Integration and Test Engineer Intern","Burlingame, USA","Tech","Not listed","Bachelor / Master","Jan 2027","#634355","job-boards.greenhouse.io/peakenergy/jobs/5185852007","Develop bench and hardware-in-the-loop tests for energy storage systems during the winter or spring term.","Python · firmware · simulation · prototyping · troubleshooting · electronics","","t a w h"],
+["Freeform","Electrical Engineering Intern","Los Angeles, USA","Tech","Not listed","Bachelor / Master / PhD","Summer 2027","#934432","job-boards.greenhouse.io/freeformfuturecorp/jobs/7895657003","Develop and simulate circuits for metal printing hardware during the summer term.","FPGA · PCB · control systems · firmware · simulation · prototyping","","p h t"],
+["Samsung Semiconductor","Intern, SSD Firmware Engineer","San Jose, USA","Tech","Not listed","Bachelor / Master","Dates TBD","#6348a7","job-boards.greenhouse.io/samsungsemiconductor/jobs/8208662003","Build SSD firmware and supporting software tools and debug embedded storage functions.","embedded systems · C++ · Python · JavaScript · firmware","Apply by 16 February 2027.","e s"],
+["SK hynix memory solutions","SSD Firmware Development Engineer Intern","San Jose, USA","Tech","6 months","Bachelor / Master","Dates TBD","#245996","job-boards.greenhouse.io/skhynixmemorysolutionsamericainc/jobs/4387708009","Develop firmware for NAND flash operations and storage management.","ASIC · FPGA · machine learning · Linux · C++ · firmware","","e s"],
+["Astera Labs","Analog Mixed Signal Engineer Intern","San Jose / Irvine, USA","Tech","Not listed","Master / PhD","Dates TBD","#156151","job-boards.greenhouse.io/asteraearlycareer2027/jobs/4739767005","Design high-speed mixed-signal circuits for semiconductor connectivity.","Verilog · RTL · PCB · MATLAB · RF · Python","","i d h"],
+["Tenstorrent","Silicon Intern - Physical Design & DFT (USA)","Multiple sites, USA","Tech","Not listed","Bachelor / Master / PhD","Dates TBD","#38418a","job-boards.greenhouse.io/tenstorrentuniversity/jobs/5256706007","Explore physical implementation, timing or design-for-test work for AI chips.","RTL · Cadence · Python · Tcl","","y d t h"],
+["Tenstorrent","Intern, RISC-V CPU (USA)","Multiple sites, USA","Tech","Not listed","Bachelor / Master / PhD","Dates TBD","#38418a","job-boards.greenhouse.io/tenstorrentuniversity/jobs/5256699007","Implement RISC-V processor logic and explore CPU microarchitecture and implementation trade-offs.","SystemVerilog · RTL · Linux · C++ · Python · Git","","d l h"],
+["Astera Labs","Design Verification Engineer Intern (Toronto)","Toronto, Canada","Tech","Not listed","Bachelor / Master","Dates TBD","#156151","job-boards.greenhouse.io/asteraearlycareer2027/jobs/4731392005","Run simulation tests for digital interfaces with SystemVerilog and UVM in Toronto.","SystemVerilog · UVM · Verilog · RTL · Linux · C++","","t d l h"],
+["Samsung Semiconductor","Intern, HBM Memory Architecture","San Jose, USA","Tech","Not listed","Master / PhD","Dates TBD","#6348a7","job-boards.greenhouse.io/samsungsemiconductor/jobs/8206036003","Study high-bandwidth memory controllers and physical interfaces for AI processors.","SystemVerilog · machine learning · C++ · Python · simulation","Apply by 16 February 2027.","d h"],
+["Samsung Semiconductor","Intern, AI System Architecture Research Scientist","San Jose, USA","Tech","Not listed","PhD","Dates TBD","#6348a7","job-boards.greenhouse.io/samsungsemiconductor/jobs/8197305003","Model AI computing systems from individual devices up to rack-level architecture.","PyTorch · machine learning · C++ · Python","Apply by 9 February 2027.","ai h"],
+["Ginkgo Bioworks","Automation Scientist Graduate Intern, RAC Operations","Boston, USA","Tech","Not listed","Bachelor / Master","Dates TBD","#245996","job-boards.greenhouse.io/ginkgobioworks/jobs/5249264007","Operate and maintain a fleet of modular mobile automation carts for laboratory operations.","data analysis","Recent graduates or students graduating in 2026 or the first half of 2027.","a r"],
+["Ginkgo Bioworks","Software Intern, Autonomous Lab","Emeryville, USA","Tech","Not listed","Not specified","Dates TBD","#245996","job-boards.greenhouse.io/ginkgobioworks/jobs/5033167007","Write Python workflows for autonomous laboratory equipment and help develop an AI assistant.","Python","Five days per week on site.","a s ai"],
+["Atoms","Software Engineering Intern","San Francisco, USA","Tech","Not listed","Bachelor / Master","Summer 2027","#0a5978","job-boards.greenhouse.io/atoms/jobs/8356100002","Build software for intelligent food industry machines as part of the summer engineering team.","C++ · Python · Java · robotics","Minimum GPA of 3.7. Graduation from fall 2027 to summer 2028.","r s"],
+["Atoms","ML PhD Software Engineer Intern","Multiple locations, See form","Tech","Not listed","PhD","Talent pool","#0a5978","job-boards.greenhouse.io/cssmerge/jobs/8693034002","Apply generative models to industrial robotics in a doctoral software research placement.","machine learning · C++ · Python · Java · robotics","Candidate pipeline for 2027 or 2028 graduates. Minimum GPA of 3.7.","ml ai r"],
+["Atoms","Manufacturing Intern","San Francisco, USA","Tech","12 weeks","Bachelor / Master","Winter / Summer 2027","#0a5978","job-boards.greenhouse.io/atoms/jobs/8980570002","Analyse assembly workflows and design production fixtures for industrial robots.","SolidWorks · CAD · Python · data analysis · robotics","","r m"],
+["Samsung Research America","Computer Vision Intern","Mountain View, USA","Tech","Not listed","PhD","Spring / Summer 2027","#6348a7","job-boards.greenhouse.io/samsungresearchamericainternship/jobs/8955802002","Investigate multimodal vision models and implement reproducible research prototypes.","PyTorch · computer vision · perception · Python","","v ai"],
+["Astranis","Automation & Controls Engineering Intern","San Francisco, USA","Tech","~12 weeks","Bachelor","Winter 2027","#6348a7","job-boards.greenhouse.io/astranis/jobs/4718203006","Integrate electrical control panels and commission automated spacecraft test equipment during the winter term.","control systems · embedded systems · Python · circuits · prototyping · sensors","US status restrictions apply. Read the export eligibility section before applying.","a c h"],
+["Inversion","Avionics Embedded Software Intern","Playa Vista, USA","Tech","Not listed","Bachelor / Master / PhD","Summer 2027","#6348a7","job-boards.greenhouse.io/inversionspace/jobs/4744391005","Implement software for spacecraft processors, sensors and communication interfaces.","FPGA · RF · SPI · I2C · UART · RTOS","Check the US export eligibility terms before applying.","e h"],
+["Inversion","Vehicle Software Intern","Playa Vista, USA","Tech","Not listed","Bachelor / Master","Summer 2027","#6348a7","job-boards.greenhouse.io/inversionspace/jobs/4745083005","Own a vehicle software project from flight system requirements through integration testing.","SPI · UART · embedded systems · Linux · C++ · Python","Check the US export eligibility terms before applying.","e s"],
+["Rocket Factory Augsburg","Flight Termination System Test & Hardware Intern","Augsburg, Germany","Tech","Not listed","Not specified","Dates TBD","#38418a","job-boards.greenhouse.io/rocketfactoryaugsburgag/jobs/5073574101","Wire test rigs and document hardware qualification results for the Augsburg engineering team.","PCB · MATLAB · CAD · RF · soldering · oscilloscope","","t h"],
+["AON3D","Mechanical Designer Intern","Montréal, Canada","Tech","Not listed","Bachelor","Winter 2027","#6348a7","job-boards.greenhouse.io/aon3d/jobs/4504779009","Iterate on CAD assemblies and build fixtures and printed prototypes for additive manufacturing.","CAD · prototyping","","m h"],
+["Astranis","Power Electronics Intern","San Francisco, USA","Tech","~12 weeks","Bachelor","Winter 2027","#6348a7","job-boards.greenhouse.io/astranis/jobs/4706427006","Build satellite power electronics and test equipment to validate performance under varying loads.","PCB · Altium · SPICE · soldering · oscilloscope · Python","US status restrictions apply. Read the export eligibility section before applying.","w h t"],
+["Spaceium","Electrical Intern","Ottawa, Canada","Tech","Not listed","Bachelor / Master","Winter 2027","#245996","job-boards.greenhouse.io/spaceium/jobs/4368438009","Help route avionics boards and integrate spacecraft harnesses during the winter term.","PCB · Altium · KiCad · embedded systems · C++ · Python","","p h"],
+["Astranis","Harness Design Engineer Intern","San Francisco, USA","Tech","~12 weeks","Bachelor / Master / PhD","Winter 2027","#6348a7","job-boards.greenhouse.io/astranis/jobs/4704778006","Design flight and test harnesses and document connectors, wiring and physical layout.","SolidWorks · CAD","US status restrictions apply. Read the export eligibility section before applying.","h"],
+["Astranis","Electrical Reliability Intern","San Francisco, USA","Tech","~12 weeks","Bachelor","Summer 2027","#6348a7","job-boards.greenhouse.io/astranis/jobs/4704784006","Analyse satellite hardware reliability and help identify failure modes in electronic assemblies.","SPICE · oscilloscope · Python · electronics","US status restrictions apply. Read the export eligibility section before applying.","h t"],
+["Astranis","Electrical Integration Intern - RF","San Francisco, USA","Tech","~12 weeks","Bachelor","Summer 2027","#6348a7","job-boards.greenhouse.io/astranis/jobs/4715788006","Integrate radio hardware with the electrical and mechanical subsystems of a satellite.","RF · Python","US status restrictions apply. Read the export eligibility section before applying.","f h t"],
+["Figure","Middleware Intern","San Jose, USA","Tech","Not listed","Final year","Winter 2027","#156151","job-boards.greenhouse.io/figureai/jobs/4605724006","Build a Linux service to manage robot software processes and a C++ terminal interface for operators.","embedded systems · Linux · C++ · Python · robotics","For students within a year of graduation or recent graduates.","r s"],
+["Samsung Research America","Generative Imaging & Video R&D Intern","Plano, USA","Tech","Not listed","PhD","Summer 2027","#6348a7","job-boards.greenhouse.io/samsungresearchamericainternship/jobs/8927216002","Develop generative imaging and video algorithms for computational photography.","computer vision · deep learning · electronics","","v ai"],
+["Formlabs","Electrical Engineering Intern","Somerville, USA","Tech","Not listed","Not specified","Summer 2027","#934432","job-boards.greenhouse.io/formlabsinternships/jobs/8381504","Prototype electronics for 3D printers, integrating circuit boards and electromechanical subsystems.","soldering · Python · firmware · prototyping · electronics · sensors","An engineering portfolio is mandatory.","p h m"],
+["Formlabs","Hardware R&D Engineering Intern","Somerville, USA","Tech","Not listed","Not specified","Summer 2027","#934432","job-boards.greenhouse.io/formlabsinternships/jobs/8381593","Prototype new printing techniques and run experiments to improve printer hardware and software.","MATLAB · CAD · Python · data analysis · prototyping","An engineering portfolio is mandatory.","h m t"],
+["Formlabs","Build Team Intern","Somerville, USA","Tech","Not listed","Not specified","Summer 2027","#934432","job-boards.greenhouse.io/formlabsinternships/jobs/8381588","Build next-generation 3D printer prototypes and fabricate parts for engineering teams.","CAD · prototyping","Portfolio required.","h m"],
+["Formlabs","Hardware Reliability Intern","Somerville, USA","Tech","Not listed","Not specified","Summer 2027","#934432","job-boards.greenhouse.io/formlabsinternships/jobs/8381587","Investigate printer failures and create reliability tests for individual parts and complete machines.","Linux · Python · sensors","An engineering portfolio is recommended.","h t"],
+["Astranis","Assembly, Integration, and Test Intern","San Francisco, USA","Tech","~12 weeks","Not specified","Summer 2027","#6348a7","job-boards.greenhouse.io/astranis/jobs/4704761006","Integrate satellite subsystems and verify their performance with cross-functional engineering teams.","CAD · RF · Python","US status restrictions apply. Read the export eligibility section before applying.","h t"],
+["Astranis","Flight Software Intern","San Francisco, USA","Tech","~12 weeks","Bachelor","Summer 2027","#6348a7","job-boards.greenhouse.io/astranis/jobs/4704598006","Write and test embedded flight software for communications satellites.","FPGA · embedded systems · C++","US status restrictions apply. Read the export eligibility section before applying.","e s"],
+["Rocket Lab","Flight Software Intern","Long Beach, USA","Tech","12+ weeks","Bachelor / Master / PhD","Summer 2027","#245996","job-boards.greenhouse.io/rocketlab/jobs/8232634003","Design and test spacecraft software with the MAX Flight Software team.","C++ · Python · Rust · Git","Check the US export eligibility terms before applying.","e s"],
+["Rocket Lab","Ground Systems Engineering Intern","Middle River, USA","Tech","12+ weeks","Bachelor / Master / PhD","Spring 2027","#245996","job-boards.greenhouse.io/rocketlab/jobs/8042094003","Develop large tooling and fixtures for ground systems in the spring engineering term.","SolidWorks · CAD","Check the US export eligibility terms before applying.","m h"],
+["Rocket Lab","Ground Systems Engineering Intern","Middle River, USA","Tech","12+ weeks","Bachelor / Master / PhD","Summer 2027","#245996","job-boards.greenhouse.io/rocketlab/jobs/8042092003","Support the design and installation of ground equipment in the summer placement.","SolidWorks · CAD","Check the US export eligibility terms before applying.","m h"],
+["BETA Technologies","Software, Controls & Autonomy Internships","South Burlington, USA","Tech","Not listed","Bachelor / Master","Summer 2027","#38418a","job-boards.greenhouse.io/summer2027/jobs/4399941009","Explore flight controls, autonomy and embedded software tracks for electric aircraft.","Altium · OrCAD · control systems · MATLAB · Simulink · embedded systems","","c e r s"],
+["Astera Labs","Platform Software Diagnostics Intern","San Jose, USA","Tech","Not listed","Not specified","Dates TBD","#156151","job-boards.greenhouse.io/asteraearlycareer2027/jobs/4724492005","Build C diagnostic utilities for board and chip bring-up using schematics and register documentation.","SPI · I2C · Linux · Python · Git · data analysis","","e h d"]
+].map(([name,title,city,field,duration,level,age,color,url,summary,skills,info,tags])=>{
+ const topics=tags.split(' '),type=fieldsByCode[topics[0]]
+ const [practice,tip,cv]=coaching[topics[0]]
+ const requirements=[skills && 'From the listing · '+skills,level==='Not specified'?'Check the degree requirements on the application form.':'Study level · '+level].filter(Boolean).join('|')
+ return {name,title,city,field,duration,level,type,age,color,url,summary,requirements,tip,info,practice,cv,topics,batch:'Engineering 150',id:Number(url.split('/').pop())}
+})
+const original=[
   [
     "Deliveroo",
     "Software Engineering Intern",
@@ -985,7 +1294,14 @@ const jobs=[
     "Use TypeScript and Vitest to check how a chart handles missing measurements and invalid units.",
     "Built a TypeScript reporting component and covered [N] data-quality cases with unit tests."
   ]
-].map(([name,title,city,field,duration,level,type,age,color,url,summary,requirements,tip,info,practice,cv],index)=>({name,title,city,field,duration,level,type,age,color,url,summary,requirements,tip,info,practice,cv,batch:index<30?"23 Dec 2026":"22 Dec 2026",id:Number(url.split("/").pop())}))
+].map(([name,title,city,field,duration,level,type,age,color,url,summary,requirements,tip,info,practice,cv],index)=>({name,title,city,field,duration,level,type,age,color,url,summary,requirements,tip,info,practice,cv,topics:previousTopics[index].split(' '),batch:index<30?"23 Dec 2026":"22 Dec 2026",id:Number(url.split("/").pop())}))
+const jobs=additions.concat(original)
+for(const job of jobs){
+ if(job.topics.some(t=>['p','l','d','i','y'].includes(t))&&!job.topics.includes('h'))job.topics.push('h')
+ if(job.topics.includes('e')&&!job.topics.includes('s'))job.topics.push('s')
+ if(job.topics.includes('ml')&&!job.topics.includes('r'))job.topics.push('r')
+ job.topics=Array.from(new Set(job.topics))
+}
 function logo(j,big=false){
 let mark=[
 '<svg viewBox="0 0 20 30"><path fill="#f24e1e" d="M10 0H5a5 5 0 0 0 0 10h5Z"/><path fill="#ff7262" d="M10 0h5a5 5 0 0 1 0 10h-5Z"/><path fill="#a259ff" d="M10 10H5a5 5 0 0 0 0 10h5Z"/><circle fill="#1abcfe" cx="15" cy="15" r="5"/><path fill="#0acf83" d="M10 20H5a5 5 0 1 0 5 5Z"/></svg>',
@@ -1000,7 +1316,42 @@ $('#theme').onclick=()=>{state.light=!state.light;theme();persist()}
 theme()
 const q=$('#q'),sector=$('#sector'),place=$('#place'),sort=$('#sort'),panel=$('.panel'),dlg=$('dialog'),fields=[...dlg.querySelectorAll('select')],mobile=matchMedia('(max-width:780px)')
 for(let c of [...new Set(jobs.map(j=>j.city.split(', ')[1]))].sort())place.add(new Option(c,c))
-function reset(){q.value=sector.value=place.value='';extra.fill('');sort.selectedIndex=0;render()}
+for(const [prop,el] of [['duration','#duration']]){
+ for(const value of [...new Set(jobs.map(j=>j[prop]))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true})))$(el).add(new Option(value,value))
+}
+let picked=[],anyTopic=false,expandTopics=false
+const quick=['r','a','ml','p','d','h','s']
+function topicMatch(j,selection=picked){
+ return !selection.length||(anyTopic?selection.some(k=>j.topics.includes(k)):selection.every(k=>j.topics.includes(k)))
+}
+function renderTopics(pool){
+ const chip=k=>{
+  const active=picked.includes(k)
+  const count=pool.filter(j=>j.topics.includes(k)&&(anyTopic||topicMatch(j))).length
+  return '<button aria-pressed="'+active+'" data-topic="'+k+'" onclick="toggleTopic(this.dataset.topic)">'+fieldsByCode[k]+' <b>'+count+'</b></button>'
+ }
+ const primary=[...new Set([...picked,...quick])]
+ $('#chips').innerHTML=primary.map(chip).join('')
+ $('#moreTopics').innerHTML=Object.keys(fieldsByCode).filter(k=>!primary.includes(k)).map(chip).join('')
+ $('#moreTopics').hidden=!expandTopics
+ $('.topicline').classList.toggle('open',expandTopics)
+ $('#expand').textContent=expandTopics?'Less −':'More +'
+ $('#expand').setAttribute('aria-expanded',expandTopics)
+ $('#topicMode').hidden=!picked.length
+ $('#oneOf').setAttribute('aria-pressed',anyTopic)
+ $('#allOf').setAttribute('aria-pressed',!anyTopic)
+}
+function toggleTopic(k){
+ picked=picked.includes(k)?picked.filter(x=>x!==k):picked.concat(k)
+ if(document.body.classList.contains('detail'))closeDetail()
+ tab=0;panel.scrollTop=0;render()
+ if(mobile.matches||$('#chips').getBoundingClientRect?.().bottom<0)scrollTo(0,0)
+}
+$('#expand').onclick=()=>{expandTopics=!expandTopics;render()}
+$('#oneOf').onclick=()=>{anyTopic=true;render()}
+$('#allOf').onclick=()=>{anyTopic=false;render()}
+$('#clearTopics').onclick=()=>{picked=[];anyTopic=false;render()}
+function reset(){industry="";picked=[];anyTopic=false;expandTopics=false;q.value=sector.value=place.value='';extra.fill('');sort.selectedIndex=0;render()}
 function go(p){page=p;tab=0;current=-1;document.body.classList.remove('detail');reset();scrollTo(0,0)}
 function closeDetail(){document.body.classList.remove('detail');scrollTo(0,scrollPos)}
 function openJob(id){panel.scrollTop=0;current=id;tab=0;if(mobile.matches){scrollPos=scrollY;document.body.classList.add('detail');scrollTo(0,0)}render()}
@@ -1011,15 +1362,17 @@ function stage(v){if(v)state.stage[current]=v;else delete state.stage[current];f
 function render(){
 $('nav').innerHTML=['Explore','Saved','Applications'].map((n,i)=>`<button class="${i===page?'active':''}" onclick="go(${i})">${icon(n)}${n}</button>`).join('')
 $('h1').textContent=['Explore internships','Saved internships','Applications'][page]
-$('.hero p').textContent=['Tech, finance and medtech · Curated internships','Your shortlist, ready when you are.','Keep track of every application and next step.'][page]
+$('.hero p').textContent=['Tech, finance and medtech · Explore by specialty','Your shortlist, ready when you are.','Keep track of every application and next step.'][page]
 let n=extra.filter(Boolean).length
 $('#filters').innerHTML=icon('filter')+'Filters'+(n?' ('+n+')':'')
-let items=jobs.filter(j=>(!page||(page===1?state.saved.includes(j.id):state.stage[j.id]))&&(!sector.value||sector.value===j.field)&&j.city.endsWith(place.value)&&extra.every((v,i)=>!v||(i===0?j.level.includes(v):v===[j.level,j.type,j.duration,j.batch][i]))&&q.value.toLowerCase().trim().split(/\s+/).every(w=>[j.name,j.title,j.field,j.city,j.summary,j.requirements,j.type,j.level,j.age,j.info,j.practice,j.tip,state.stage[j.id]].join(' ').toLowerCase().includes(w)))
+let pool=jobs.filter(j=>(!page||(page===1?state.saved.includes(j.id):state.stage[j.id]))&&(!sector.value||sector.value===j.field)&&j.city.endsWith(place.value)&&extra.every((v,i)=>!v||(i===0?j.level.includes(v):i===1?j.topics.includes(v):v===[j.level,j.type,j.duration,j.batch][i]))&&q.value.toLowerCase().trim().split(/\s+/).every(w=>[j.name,j.title,j.field,j.city,j.summary,j.requirements,j.type,j.level,j.age,j.info,...j.topics.map(k=>fieldsByCode[k]),state.stage[j.id]].join(' ').toLowerCase().includes(w)))
+renderTopics(pool)
+let items=pool.filter(j=>topicMatch(j))
 if(sort.selectedIndex===1)items.reverse()
 if(sort.selectedIndex===2)items.sort((a,b)=>a.name.localeCompare(b.name))
 $('#count').textContent=items.length+' '+(items.length===1?'opportunity':'opportunities')
-if(!items.some(j=>j.id===current)){current=items[0]?.id??-1;tab=0;if(document.body.classList.contains('detail'))closeDetail()}
-$('#list').innerHTML=items.map(j=>`<div class="job ${current===j.id?'selected':''}"><button onclick="openJob(${j.id})"><span class="row">${logo(j)}<span><span class="title">${j.title}</span><span class="sub">${j.name} &nbsp;·&nbsp; ${j.city}</span></span></span><span class="tags"><span class="tag ${j.field}">${j.field}</span><span class="tag">${j.duration}</span><span class="tag">${state.stage[j.id]||j.level}</span><span class="age">${j.age}</span></span></button>${bookmark(j)}</div>`).join('')
+if(!items.some(j=>j.id===current)){panel.scrollTop=0;current=items[0]?.id??-1;tab=0;if(document.body.classList.contains('detail'))closeDetail()}
+$('#list').innerHTML=items.map(j=>`<div class="job ${current===j.id?'selected':''}"><button onclick="openJob(${j.id})"><span class="row">${logo(j)}<span><span class="title">${j.title}</span><span class="sub">${j.name} &nbsp;·&nbsp; ${j.city==='Singapore, Singapore'?'Singapore':j.city}</span></span></span><span class="tags"><span class="tag focus">${fieldsByCode[j.topics[0]]}</span><span class="tag">${j.duration}</span><span class="tag">${state.stage[j.id]||j.level}</span><span class="age">${j.age}</span></span></button>${bookmark(j)}</div>`).join('')
 panel.hidden=current<0
 if(current<0){
 let empty=page===1&&!state.saved.length||page===2&&!Object.keys(state.stage).length
@@ -1029,14 +1382,24 @@ detail()
 function detail(){
 let j=jobs.find(item=>item.id===current),v=state.stage[current]
 panel.innerHTML=`<div class="row intro">${logo(j,true)}<div><h2>${j.title}</h2><span class="sub">${j.name} &nbsp;·&nbsp; ${j.type}</span></div>${bookmark(j)}</div>
-<div class="meta"><span>${icon('pin')}${j.city}</span><span>${icon('time')}${j.duration}</span><span>${icon('cap')}${j.level}</span></div>
+<div class="meta"><span>${icon('pin')}${j.city==='Singapore, Singapore'?'Singapore':j.city}</span><span>${icon('time')}${j.duration}</span><span>${icon('cap')}${j.level}</span></div>
+<div class="jobTopics">${j.topics.map(k=>'<button aria-pressed="'+picked.includes(k)+'" data-topic="'+k+'" onclick="toggleTopic(this.dataset.topic)">'+fieldsByCode[k]+'</button>').join('')}</div>
 <div class="row actions"><a class="primary" target="_blank" rel="noopener noreferrer" href="https://${j.url}#:~:text=Apply%20for%20this%20job">Apply now ${icon('arrow')}</a><label class="box pick"><select aria-label="Application status" onchange="stage(this.value)">${stages.map((s,i)=>'<option value="'+(i?s:'')+'" '+(v===s?'selected':'')+'>'+(i?s:v?'Stop tracking':s)+'</option>').join('')}</select>${icon('down')}</label></div>
 <div class="row tabs">${['Overview','My notes'].map((s,i)=>'<button class="'+(tab===i?'active':'')+'" onclick="tab='+i+';detail()">'+s+'</button>').join('')}</div>
-${tab?'<textarea aria-label="My notes" placeholder="Questions, contacts, interview prep…"></textarea><small>Notes are stored in this browser only.</small>':`<h3>About the role</h3><div class="copy"><p>${j.summary}</p></div><div class="context"><b>${j.age}</b> · ${j.info}</div><h3>Eligibility & skills</h3><ul class="copy">${j.requirements.split('|').map(t=>'<li>'+t+'</li>').join('')}</ul><details class="tip"><summary>Before you apply · Practice & CV</summary><div class="copy"><p><b>Try this.</b> ${j.practice}</p><p><b>Show your work.</b> ${j.tip}</p><p><b>CV example</b></p>“${j.cv}”<small>Only use this if it describes your own work. Replace the brackets with real results.</small></div></details>`}
-<small>Added ${j.batch} · Form checked 23 Dec 2026 · Availability may change.</small>`
+${tab?'<textarea aria-label="My notes" placeholder="Questions, contacts, interview prep…"></textarea><small>Notes are stored in this browser only.</small>':`<h3>About the role</h3><div class="copy"><p>${j.summary}</p></div><div class="context"><b>${j.age}</b>${j.info?' · '+j.info:''}</div><h3>${j.batch==='Engineering 150'?'Skills & study level':'Eligibility & skills'}</h3><ul class="copy">${j.requirements.split('|').map(t=>'<li>'+t+'</li>').join('')}</ul><details class="tip"><summary>Before you apply · Practice & CV</summary><div class="copy">${j.batch==='Engineering 150'?'<small>Suggested exercise for '+j.type.toLowerCase()+'. Choose a project related to '+j.name+' and use only results you can demonstrate.</small>':''}<p><b>Try this.</b> ${j.practice}</p><p><b>Show your work.</b> ${j.tip}</p><p><b>CV example</b></p>“${j.cv}”<small>Only use this if it describes your own work. Replace the brackets with real results.</small></div></details>`}
+<small>Added ${j.batch==='Engineering 150'?'23 Dec 2026':j.batch} · Form checked 23 Dec 2026 · Availability may change.</small>`
 if(!tab){const box=panel.querySelector('details');box.ontoggle=()=>{if(box.open)box.scrollIntoView({block:'nearest'})}}if(tab){let t=$('textarea');t.value=state.notes[current]||'';t.oninput=()=>{state.notes[current]=t.value;persist()}}
 }
-q.oninput=sector.onchange=place.onchange=sort.onchange=()=>{tab=0;render()}
+q.oninput=place.onchange=sort.onchange=()=>{tab=0;render()}
+let industry=''
+sector.onchange=()=>{
+ const next=sector.value
+ if(next.startsWith('@')){
+  sector.value=industry
+  const key=next.slice(1)
+  if(!picked.includes(key))toggleTopic(key)
+ }else{industry=next;tab=0;render()}
+}
 $('#filters').onclick=()=>{fields.forEach((f,i)=>f.value=extra[i]);dlg.returnValue='';dlg.showModal()}
 dlg.onclose=()=>{if(dlg.returnValue==='apply'){extra=fields.map(f=>f.value);render()}if(dlg.returnValue==='clear')reset()}
 document.onkeydown=e=>{if(dlg.open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='/'){e.preventDefault();if(document.body.classList.contains('detail'))closeDetail();q.focus()}if(e.key==='Escape'&&document.body.classList.contains('detail'))closeDetail()}
