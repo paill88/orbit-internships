@@ -201,12 +201,16 @@ main{display:block}.panel{display:none;position:static}.job.selected{background:
 .detail .hero,.detail #feed{display:none}.detail .panel:not([hidden]){display:block;padding:18px 14px}.detail #back{display:flex;margin:8px 0;padding:0}
 .meta{font-size:12px}.actions>*{font-size:12px}.logo.big{width:42px;height:42px}.intro{gap:9px}.tags{gap:5px}.tag{font-size:11px}
 }
+details.tip summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:13px}
+.tip p{margin:8px 0 0}.tip small{margin-top:7px}.tip b{color:var(--text)}
+.context{color:var(--muted);font-size:13px;margin:-8px 0 20px}
+@media(min-width:781px){.panel{max-height:calc(100dvh - 28px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}}
 </style></head>
 <body>
 <header><div class="wrap"><button class="brand" onclick="go(0)"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor"><circle cx="20" cy="20" r="13" stroke-width="3.3"/><ellipse cx="20" cy="20" rx="21" ry="6.3" transform="rotate(-39 20 20)" stroke-width="2.1"/><circle cx="33" cy="9" r="3" fill="#b9afff" stroke="none"/></svg>Orbit</button><nav></nav><div class="row"><button id="theme" class="icon" aria-label="Toggle theme"></button><span class="avatar" title="Local profile">ME</span></div></div></header>
 <section class="hero"><canvas aria-hidden="true"></canvas><div class="wrap"><h1></h1><p></p><div class="tools"><label class="box search"><i data-i="search"></i><input id="q" type="search" placeholder="Search roles, companies, or skills" aria-label="Search"><kbd>/</kbd></label><label class="box pick"><select id="sector" aria-label="Industry"><option value="">All industries</option><option>Tech</option><option>Finance</option><option>MedTech</option></select><i data-i="down"></i></label><label class="box pick"><select id="place" aria-label="Location"><option value="">All locations</option></select><i data-i="down"></i></label><button class="box" id="filters"></button></div></div></section>
 <main class="wrap"><section id="feed"><div class="row between results"><span id="count" aria-live="polite"></span><label class="row"><i data-i="sort"></i><select id="sort" aria-label="Sort"><option>Curated order</option><option>Reverse order</option><option>Company A–Z</option></select></label></div><div id="list"></div></section><div><button id="back" onclick="closeDetail()">← Back to list</button><article class="panel"></article></div></main>
-<dialog><form method="dialog"><div class="row between"><h2>Filters</h2><button class="icon" value="cancel" aria-label="Close">✕</button></div><label>Education<select class="box"><option value="">Any level</option><option>Bachelor</option><option>Master</option><option>PhD</option><option>Final year</option><option>Open level</option></select></label><label>Specialty<select class="box"><option value="">Any specialty</option><option>Cardiac imaging</option><option>Design software</option><option>Internet infrastructure</option><option>Investment</option><option>Medical devices</option><option>Medical robotics</option><option>Neurotechnology</option><option>Robotics</option><option>Satellite communications</option><option>Trading</option></select></label><label>Duration<select class="box"><option value="">Any duration</option><option>Not listed</option><option>9 weeks</option><option>10+ weeks</option><option>10 weeks</option><option>10–12 weeks</option><option>12–14 weeks</option><option>8 weeks</option><option>6 months</option><option>~12 weeks</option><option>11 weeks</option></select></label><div class="row between"><button value="clear">Reset all</button><button class="primary" value="apply">Show results</button></div></form></dialog><div id="toast" role="status" hidden></div>
+<dialog><form method="dialog"><div class="row between"><h2>Filters</h2><button class="icon" value="cancel" aria-label="Close">✕</button></div><label>Education<select class="box"><option value="">Any level</option><option>Bachelor</option><option>Master</option><option>PhD</option><option>Final year</option><option>Open level</option></select></label><label>Specialty<select class="box"><option value="">Any specialty</option><option>Cardiac imaging</option><option>Data platforms</option><option>Design software</option><option>Electronics</option><option>Embedded systems</option><option>Financial indices</option><option>Fintech</option><option>Fund operations</option><option>Internet infrastructure</option><option>Investment</option><option>Macro research</option><option>Medical devices</option><option>Medical robotics</option><option>Neurotechnology</option><option>Private equity</option><option>Quant research</option><option>Robotics</option><option>Satellite communications</option><option>Software</option><option>Trading</option><option>Trading software</option></select></label><label>Duration<select class="box"><option value="">Any duration</option><option>~12 weeks</option><option>4–6 months</option><option>4–8 months</option><option>6 months</option><option>8 weeks</option><option>9 weeks</option><option>10 weeks</option><option>10–12 weeks</option><option>10+ weeks</option><option>11 weeks</option><option>12 weeks</option><option>12–14 weeks</option><option>May–Aug</option><option>Not listed</option></select></label><label>Added to Orbit<select class="box"><option value="">All batches</option><option value="23 Dec 2026">Latest 30 · Dec 23</option><option value="22 Dec 2026">Original 12 · Dec 22</option></select></label><div class="row between"><button value="clear">Reset all</button><button class="primary" value="apply">Show results</button></div></form></dialog><div id="toast" role="status" hidden></div>
 <script>
 const $=s=>document.querySelector(s)
 const paths={
@@ -223,8 +227,548 @@ sun:'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 1
 moon:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z'}
 const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
 document.querySelectorAll('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i))
-// Official application pages, reviewed 22 Dec 2026. IDs stay stable when reordering.
+// Official application pages, reviewed 23 Dec 2026. IDs stay stable when reordering.
 const jobs=[
+  [
+    "Deliveroo",
+    "Software Engineering Intern",
+    "London, UK",
+    "Tech",
+    "12 weeks",
+    "Bachelor / Master",
+    "Software",
+    "Jun 2027",
+    "#008778",
+    "job-boards.greenhouse.io/deliveroo/jobs/8398982",
+    "Build a feature for customers, restaurants or riders alongside a mentor. Share your results with the team at the end.",
+    "Penultimate year in CS or equivalent, graduating in 2028|Object-oriented programming in a language such as Python or Java|Full-time attendance at London HQ",
+    "Show how you handled an edge case in a group project.",
+    "Hackathons and student engineering projects count as relevant extracurricular experience.",
+    "Use pytest to simulate duplicate updates in a delivery tracker. Test late and cancelled orders.",
+    "Built a Python order tracker with [N] tests covering cancellations and duplicate updates."
+  ],
+  [
+    "Tactile Medical",
+    "Product Engineer Intern",
+    "New Brighton, USA",
+    "MedTech",
+    "11 weeks",
+    "Bachelor",
+    "Medical devices",
+    "Summer 2027",
+    "#007d80",
+    "job-boards.greenhouse.io/tactilemedical/jobs/4520765009",
+    "Prototype product and manufacturing improvements for home therapy equipment. Test your designs and present the results to the engineering team.",
+    "Technical or design degree, entering year 2–4|GPA of 3.0 or above|US work rights without current or future sponsorship",
+    "Attach a drawing and a photo with the most important dimension marked.",
+    "Pay of $24 per hour. The first three days and final presentation take place in Minneapolis.",
+    "Model a simple enclosure in SolidWorks or Onshape. Compare two fastening designs with a repeatable assembly test.",
+    "Prototyped [N] enclosure variants and measured assembly time across [N] trials."
+  ],
+  [
+    "DV Trading",
+    "Trading Intern, DV Commodities",
+    "London, UK",
+    "Finance",
+    "Not listed",
+    "Open level",
+    "Trading",
+    "Summer 2027",
+    "#3a495c",
+    "job-boards.greenhouse.io/dvtrading/jobs/4719135005",
+    "Work alongside commodity traders and explore how models inform desk decisions. Learn from both junior and senior traders.",
+    "Quantitative, economics or engineering degree ending by summer 2027 or 2028|Strong Python and Excel|Five days a week in London",
+    "Include one chart and explain what changes when a contract expires.",
+    "The role emphasises model development and communication across desks.",
+    "Calculate a calendar spread from two commodity futures series in Excel and cross-check it with pandas.",
+    "Reconciled [N] daily commodity spreads between Excel and Python and flagged [N] discrepant observations."
+  ],
+  [
+    "DRW",
+    "Software Developer Intern",
+    "London, UK",
+    "Tech",
+    "Not listed",
+    "Bachelor / Master / PhD",
+    "Trading software",
+    "2027–28 grads",
+    "#283d75",
+    "job-boards.greenhouse.io/drweng/jobs/7942281",
+    "Build trading and risk software. Example projects turn exchange messages into usable data and reconstruct a market order book.",
+    "Science, computing, maths or engineering degree|Graduation from Dec 2027 to Aug 2028|Strong C++, Python, Java, C# or C",
+    "Link your benchmark and specify the test machine.",
+    "Teams also build reporting tools for trade compliance.",
+    "Use C++ and GoogleTest to replay a small synthetic stream of orders and cancellations.",
+    "Reconstructed an order book from [N] simulated updates and measured [X] ms replay time."
+  ],
+  [
+    "Tactile Medical",
+    "Quality Engineer Intern",
+    "New Brighton, USA",
+    "MedTech",
+    "11 weeks",
+    "Bachelor",
+    "Medical devices",
+    "Summer 2027",
+    "#007d80",
+    "job-boards.greenhouse.io/tactilemedical/jobs/4522789009",
+    "Analyse product and process quality data with statistical tools. Work with a quality mentor and present recommendations at the end.",
+    "Technical bachelor’s student entering year 2–4|GPA of 3.0 or above|US work rights without current or future sponsorship",
+    "Explain how you distinguished normal variation from a process change.",
+    "Pay of $24 per hour. Opening and closing sessions take place in Minneapolis.",
+    "Use Minitab or Excel to create a control chart for sample production measurements. Investigate an outlier.",
+    "Analysed [N] measurements in [tool] and identified [N] out-of-control points for review."
+  ],
+  [
+    "DRW",
+    "Quantitative Trading Analyst Intern",
+    "London, UK",
+    "Finance",
+    "10 weeks",
+    "Bachelor / Master / PhD",
+    "Trading",
+    "2027–28 grads",
+    "#283d75",
+    "job-boards.greenhouse.io/drweng/jobs/7957243",
+    "Research trading strategies with experienced traders and technologists. Present your results to senior leadership at the end.",
+    "Quantitative or engineering degree|Graduation from Dec 2027 to Aug 2028|Python proficiency",
+    "Report the trade-off between fill rate and inventory exposure.",
+    "A trader advises each project. Expect to explain both the research process and the results.",
+    "Use NumPy to simulate inventory under two market-making rules with identical trade sequences.",
+    "Compared [N] quote rules over [N] simulated trades and measured peak inventory of [X]."
+  ],
+  [
+    "Figure",
+    "Middleware Intern",
+    "San Jose, USA",
+    "Tech",
+    "Not listed",
+    "Final year",
+    "Robotics",
+    "Summer 2027",
+    "#27292f",
+    "job-boards.greenhouse.io/figureai/jobs/4736967006",
+    "Build a Linux service that starts and stops robot software modules. Design a terminal interface for operators.",
+    "CS or computer engineering background, within a year of graduation|Modern C++ and Linux internals|Python familiarity",
+    "Include a short terminal recording and a state diagram.",
+    "Base pay of $40–45 per hour. The posting leaves the minimum length unclear.",
+    "Build a C++ process monitor on Linux. Stop a dummy process and log how the monitor reports it.",
+    "Built a C++ supervisor for [N] processes and measured [X] ms failure detection time."
+  ],
+  [
+    "Tactile Medical",
+    "Digital Firmware Engineer Intern",
+    "Minneapolis, USA",
+    "MedTech",
+    "11 weeks",
+    "Bachelor",
+    "Embedded systems",
+    "Summer 2027",
+    "#007d80",
+    "job-boards.greenhouse.io/tactilemedical/jobs/4533268009",
+    "Develop C or C++ firmware and automate tests using Python and pytest. Compare results on real hardware and in simulation.",
+    "Relevant technical bachelor’s degree, entering year 2–4|GPA of 3.0 or above|US work rights without current or future sponsorship",
+    "Distinguish hardware tests from simulated tests on your CV.",
+    "Pay of $24 per hour. The programme runs from the week of 7 June to the week of 16 August 2027.",
+    "Use pyserial and pytest to send test inputs to a development board. Repeat with a simulated serial port.",
+    "Automated [N] serial firmware tests with pytest and reproduced [issue] on [board]."
+  ],
+  [
+    "Point72",
+    "Macro Data Analyst Intern",
+    "London, UK",
+    "Finance",
+    "10 weeks",
+    "Bachelor / Master",
+    "Macro research",
+    "2027–28 grads",
+    "#007066",
+    "job-boards.greenhouse.io/point72/jobs/8985097002",
+    "Research an assigned macroeconomic question and write reports that turn qualitative and quantitative evidence into an investment view.",
+    "Economics or related field|Bachelor’s due autumn 2027 to spring 2028 or master’s due spring 2027 to spring 2028|Organised research and clear writing",
+    "Attach a one-page brief with a dated chart, a conclusion and a caveat.",
+    "The programme includes mentoring and sessions with senior leaders.",
+    "Download two inflation series from FRED. Use pandas to align release dates and calculate annual changes.",
+    "Analysed [N] inflation releases and attributed [change] to [component] in a one-page macro brief."
+  ],
+  [
+    "Figure",
+    "Test Automation Intern",
+    "San Jose, USA",
+    "Tech",
+    "10+ weeks",
+    "Bachelor / Master",
+    "Robotics",
+    "Summer 2027",
+    "#27292f",
+    "job-boards.greenhouse.io/figureai/jobs/4736958006",
+    "Run firmware and software tests on humanoid computing hardware. Build Python tools for robot calibration and lab integration.",
+    "Current or recent CS or related student|C++ and Python fluency|Linux CPU and memory knowledge",
+    "Include a failing test and the change that fixed it.",
+    "Base pay of $40–45 per hour. One or two academic terms are preferred.",
+    "Use pytest to replay robot joint logs and flag out-of-range readings. Track CPU usage with psutil.",
+    "Automated [N] calibration checks in Python and isolated [issue] from robot telemetry."
+  ],
+  [
+    "Neptune Medical",
+    "Robotics Product Development Co-op",
+    "Burlingame, USA",
+    "MedTech",
+    "6 months",
+    "Bachelor / Master",
+    "Medical robotics",
+    "Jan–Jun 2027",
+    "#12677e",
+    "job-boards.greenhouse.io/neptunemedical/jobs/4756286005",
+    "Prototype components for robotic endoscopy. Design fixtures, document test procedures and evaluate electromechanical performance with the R&D team.",
+    "Mechanical, biomedical or related engineering degree|Must return to studies after the placement|Hands-on design and MATLAB or Python analysis",
+    "Show how a second prototype reduced a measurement error.",
+    "Starting pay of $38–45 per hour. Confirm the January start fits your academic calendar.",
+    "Use CAD to build a repeatable bending fixture for a flexible strip. Plot displacement against load in MATLAB.",
+    "Designed a [fixture] in [CAD tool] and measured repeatability over [N] loading cycles."
+  ],
+  [
+    "Verition",
+    "Platform Intern, Non-Investment",
+    "London, UK",
+    "Finance",
+    "10 weeks",
+    "Bachelor / Master / PhD",
+    "Fund operations",
+    "Summer 2027",
+    "#1b3b67",
+    "job-boards.greenhouse.io/veritiongroupllcinternships/jobs/5260594007",
+    "Work on a strategic project with a fund support team. Placements include data, risk, technology, treasury and operations.",
+    "Business, computing, finance or quantitative degree|Strong analysis and communication|Collaborative problem solving",
+    "Name the platform team you prefer and show a useful exception report.",
+    "The class also competes in a trading simulation. This is a separate programme from the investment internship.",
+    "Use SQL joins to reconcile two mock transaction files. Include duplicates and missing rows.",
+    "Built a SQL reconciliation report that identified [N] unmatched records across [N] transactions."
+  ],
+  [
+    "Astranis",
+    "FPGA Intern",
+    "San Francisco, USA",
+    "Tech",
+    "~12 weeks",
+    "Bachelor / Master",
+    "Satellite communications",
+    "Summer 2027",
+    "#4732ae",
+    "job-boards.greenhouse.io/astranis/jobs/4704805006",
+    "Interface FPGA logic with converters, memory or microcontrollers. Write software that verifies the design on hardware.",
+    "Electrical or computer engineering, CS or equivalent|Verilog or SystemVerilog synthesis|US status restrictions apply. Check the export terms before applying.",
+    "Show a timing diagram and separate simulation results from hardware results.",
+    "Base pay of $29 per hour. The listing mentions both citizenship and permanent residence and gives additional protected categories in its export notice.",
+    "Use Verilator and GTKWave to simulate a FIFO. Check full, empty and simultaneous read/write cases.",
+    "Verified a SystemVerilog FIFO against [N] randomized transactions using Verilator."
+  ],
+  [
+    "Neptune Medical",
+    "FPGA & Embedded Vision Co-op",
+    "Burlingame, USA",
+    "MedTech",
+    "6 months",
+    "Bachelor / Master",
+    "Medical robotics",
+    "Jan–Jun 2027",
+    "#12677e",
+    "job-boards.greenhouse.io/neptunemedical/jobs/4764895005",
+    "Develop low-latency video for a robotic endoscope. Connect FPGA logic to embedded Linux and GPU systems and debug on hardware.",
+    "Related engineering degree or equivalent hands-on experience|FPGA project work and Linux or PCB experience|Python and C or C++",
+    "Add a timing diagram and report latency in clock cycles.",
+    "Starting pay of $38–50 per hour. Camera interfaces and Xilinx experience are useful extras.",
+    "Simulate a streaming pixel counter in Vivado. Use a Python reference image to check frame boundaries.",
+    "Validated an FPGA video pipeline on [N] frames with [X] cycles of latency in simulation."
+  ],
+  [
+    "Graham Capital",
+    "Summer Intern",
+    "London, UK",
+    "Finance",
+    "Not listed",
+    "Bachelor / Master / PhD",
+    "Investment",
+    "Summer 2027",
+    "#1a4864",
+    "job-boards.greenhouse.io/grahamcapitalmanagement/jobs/4733835005",
+    "Join a paid London placement with local projects and programming across global offices. Opportunities include discretionary portfolio management.",
+    "Two undergraduate years completed by the start|Minimum cumulative GPA of 3.5|Microsoft Office or comparable analytical tools",
+    "Include the assumptions behind one scenario and explain its limits.",
+    "In-person placement. Check the academic threshold against your own transcript before applying.",
+    "Use Excel to compare the sensitivity of two bond portfolios to a change in rates.",
+    "Built an Excel sensitivity table covering [N] rate scenarios across [N] fixed-income positions."
+  ],
+  [
+    "Verkada",
+    "Hardware Engineer Co-op",
+    "San Mateo, USA",
+    "Tech",
+    "4–8 months",
+    "Open level",
+    "Electronics",
+    "May 2027",
+    "#145bc7",
+    "job-boards.greenhouse.io/verkada/jobs/5331186007",
+    "Design test boards and run circuit experiments. Work with hardware engineers to debug and validate products.",
+    "Electrical engineering or related degree|Graduation in 2027 or 2028|Availability from May, extended term preferred",
+    "Include a board image and explain your decoupling choices.",
+    "The employer explicitly considers visa sponsorship. Confirm your placement length early.",
+    "Lay out a sensor board in KiCad and run schematic and layout checks.",
+    "Designed a [layer count]-layer sensor PCB in KiCad and resolved [N] design-rule violations."
+  ],
+  [
+    "Neuralink",
+    "Software Engineer Intern, Robotics",
+    "Austin or South San Francisco, USA",
+    "MedTech",
+    "Not listed",
+    "Open level",
+    "Medical robotics",
+    "Dates TBD",
+    "#324754",
+    "job-boards.greenhouse.io/neuralink/jobs/5469305003",
+    "Build software for a surgical robot with a mentor. Take an individual feature from design to implementation and support colleagues who operate the system.",
+    "Performance-focused C, C++ or Rust|Practical robotics or high-reliability systems experience|Linux development and debugging",
+    "Explain your own contribution to a robotics demo and show a before-and-after timing plot.",
+    "Pay of $35 per hour. Computer vision, motion planning and kinematics are relevant areas.",
+    "Replay a recorded robot trajectory in simulation. Use a Linux profiler to identify the slowest step.",
+    "Profiled [robot task] on Linux and reduced median loop time from [A] to [B] ms."
+  ],
+  [
+    "DRW",
+    "Quantitative Research Intern",
+    "London, UK",
+    "Finance",
+    "Not listed",
+    "Bachelor / Master / PhD",
+    "Quant research",
+    "2027–28 grads",
+    "#283d75",
+    "job-boards.greenhouse.io/drweng/jobs/7957756",
+    "Study relationships across asset classes and build research tools. Work with traders to evaluate models on historical market data.",
+    "Technical degree ending Dec 2027 to Oct 2028|Statistics, optimisation or machine learning|Python, NumPy, pandas and scikit-learn",
+    "Report out-of-sample error with the dates of the validation period.",
+    "The graduation window extends two months beyond the trading analyst track.",
+    "Use scikit-learn TimeSeriesSplit to compare a regression model with a simple baseline.",
+    "Evaluated [model] across [N] forward splits and measured [metric] against [baseline]."
+  ],
+  [
+    "Dataiku",
+    "Software Engineer Intern",
+    "Paris, France",
+    "Tech",
+    "Not listed",
+    "Open level",
+    "Data platforms",
+    "Project tracks",
+    "#06756b",
+    "job-boards.greenhouse.io/dataiku/jobs/5339585004",
+    "Join a project on the Dataiku platform. Possible topics include clustering tools, web apps and search with live completion.",
+    "Choose a project aligned with your experience|Backend teams use Python or Java|Frontend frameworks vary by team, including Angular, Vue and React",
+    "Name the project track you want and attach a reproducible experiment.",
+    "The form asks whether a French school can provide your internship agreement. Check with your school before applying.",
+    "Try DSS on a public dataset. Compare two clustering configurations and export a visual explanation.",
+    "Compared [N] clustering configurations on [dataset] in Dataiku DSS and documented [finding]."
+  ],
+  [
+    "Neuralink",
+    "Electrical Engineer Intern, Robotics",
+    "South San Francisco, USA",
+    "MedTech",
+    "Not listed",
+    "Open level",
+    "Medical robotics",
+    "Dates TBD",
+    "#324754",
+    "job-boards.greenhouse.io/neuralink/jobs/6607398003",
+    "Own board design and bring-up work for robotic systems. Possible projects include camera electronics, motor drivers and FPGA data acquisition.",
+    "Circuit or product used by real users, including student projects|Advanced PCB expertise in at least one area|Sensors, power management and signal integrity",
+    "Include a layout excerpt, its engineering constraint and the measured result.",
+    "Pay of $35 per hour. Team projects can qualify when you can identify the circuit you owned.",
+    "Use KiCad to annotate return paths on a previous board. Check supply noise with an oscilloscope if available.",
+    "Designed [board] for [team] and verified [signal or power metric] under [test conditions]."
+  ],
+  [
+    "Marshall Wace",
+    "Quant Research Intern",
+    "London, UK",
+    "Finance",
+    "10 weeks",
+    "Master / PhD",
+    "Quant research",
+    "Summer 2027",
+    "#245c6b",
+    "job-boards.greenhouse.io/mwinternshipprogram/jobs/8772688002",
+    "Work with mentors to design mathematical models and implement algorithms. Explain your reasoning and evaluate your findings.",
+    "Penultimate year of a STEM master’s or PhD finishing in 2028|High proficiency in Python, R or MATLAB|Strong numerical reasoning",
+    "Include a link to the notebook and distinguish replication from your own contribution.",
+    "Fixed dates of 28 June to 3 September 2027. Any graduate offer from this programme is London-based.",
+    "Reproduce a result from a quantitative paper in MATLAB or Python. Change one assumption and rerun it.",
+    "Reproduced [result] and quantified sensitivity to [assumption] across [N] experiments."
+  ],
+  [
+    "Formlabs",
+    "Hardware Systems Integration Intern",
+    "Somerville, USA",
+    "Tech",
+    "Not listed",
+    "Open level",
+    "Electronics",
+    "Summer 2027",
+    "#256953",
+    "job-boards.greenhouse.io/formlabsinternships/jobs/8381595",
+    "Design test fixtures and measure 3D printer reliability. Investigate electromechanical faults with embedded and mechanical engineers.",
+    "Engineering portfolio required|Hands-on troubleshooting and experiment design|Python scripting and data analysis",
+    "Put a two-page portfolio first with a fixture photo, plot and conclusion.",
+    "May or June through August. Applications without a portfolio are excluded.",
+    "Use pandas to chart repeated measurements from a simple mechanical test. Include the setup and units.",
+    "Built a fixture for [component] and measured repeatability over [N] cycles using Python."
+  ],
+  [
+    "Heartflow",
+    "System Test Intern",
+    "San Francisco, USA",
+    "MedTech",
+    "10–12 weeks",
+    "Master",
+    "Cardiac imaging",
+    "Summer 2027",
+    "#bc3058",
+    "job-boards.greenhouse.io/heartflowinc/jobs/6279613004",
+    "Automate end-to-end checks for cardiac imaging software. Investigate defects across the interface and backend services with the test team.",
+    "Relevant master’s in computing, software or biomedical engineering|Python, JavaScript, TypeScript or Java plus Git|In-person availability for the full placement",
+    "Attach a reproducible defect report with expected and observed behaviour.",
+    "Estimated pay of $45–60 per hour. The team works across both front-end and back-end services.",
+    "Use Playwright on a demo dashboard with synthetic records. Test missing values, slow loading and empty results.",
+    "Implemented [N] end-to-end checks in Playwright and documented [N] reproducible defects."
+  ],
+  [
+    "MerQube",
+    "Financial Engineering Intern",
+    "New York, USA",
+    "Finance",
+    "10 weeks",
+    "Bachelor / Master",
+    "Financial indices",
+    "Summer",
+    "#166b92",
+    "job-boards.greenhouse.io/merqube/jobs/4734604006",
+    "Implement and validate rules-based indices across asset classes. Projects may involve migrating historical calculations or connecting new data.",
+    "Near completion of STEM, finance, economics or related degree|Programming proficiency, preferably Python|Interest in quantitative finance",
+    "Document handling of missing prices and the first rebalancing date.",
+    "Full-time paid placement at $25–30 per hour. Check the intake year on the form.",
+    "Use pandas to construct an equal-weight index. Compare monthly rebalancing with buy-and-hold.",
+    "Implemented a [N]-asset index and reconciled [N] daily values against an independent calculation."
+  ],
+  [
+    "SharkNinja",
+    "Firmware Engineering Intern",
+    "Needham, USA",
+    "Tech",
+    "May–Aug",
+    "Bachelor / Master",
+    "Embedded systems",
+    "Summer 2027",
+    "#34364c",
+    "job-boards.greenhouse.io/sharkninjaoperatingllc/jobs/4721682006",
+    "Develop microcontroller firmware for the advanced development team. Help bring up new boards and validate behaviour on the bench.",
+    "Electrical, computer, embedded systems engineering or similar|Embedded C|40 hours on site each week",
+    "Include one trace and explain the difference between requested and actual timing.",
+    "Hourly pay of $27–34. No housing or relocation assistance.",
+    "Write a non-blocking C driver for a sensor. Use a logic analyser to check its sampling interval.",
+    "Implemented a C sensor driver at [Hz] and measured [X] ms sampling jitter."
+  ],
+  [
+    "AtriCure",
+    "Sourcing Project Engineer Co-op",
+    "Mason, USA",
+    "MedTech",
+    "Not listed",
+    "Bachelor",
+    "Medical devices",
+    "Summer 2027",
+    "#8b305e",
+    "job-boards.greenhouse.io/atricure/jobs/4517172009",
+    "Help qualify components and document supplier capabilities. Work on manufacturing capacity and process development for medical devices.",
+    "Mechanical, manufacturing, industrial or related engineering degree|Excel, Word and PowerPoint|Manufacturing or engineering project experience",
+    "Explain one trade-off and name the evidence behind your recommendation.",
+    "The placement covers manufacturing techniques including metal machining and metal injection moulding.",
+    "Build an Excel supplier scorecard for one machined part. Compare tolerances, lead time and capacity.",
+    "Compared [N] component suppliers against [N] qualification criteria and identified [constraint]."
+  ],
+  [
+    "Addepar",
+    "AI Engineering Intern",
+    "New York, USA",
+    "Finance",
+    "12 weeks",
+    "Bachelor / Master",
+    "Fintech",
+    "Summer 2027",
+    "#433283",
+    "job-boards.greenhouse.io/addepar1/jobs/8927543002",
+    "Prototype machine learning features with the Core AI team. Evaluate new approaches to financial technology problems in person.",
+    "Computing, AI or data science degree|Python and an ML framework|US work rights without current or future sponsorship",
+    "Include an error breakdown and explain your evaluation data.",
+    "The eligibility section specifies 7 June to 27 August. Confirm dates with recruiting. Rolling review through March 2027, subject to early closure.",
+    "Use PyTorch to classify synthetic financial documents. Compare with a keyword baseline and inspect false positives.",
+    "Benchmarked [model] on [N] synthetic records and measured [metric] versus a keyword baseline."
+  ],
+  [
+    "Verkada",
+    "Embedded Software Engineering Intern",
+    "San Mateo, USA",
+    "Tech",
+    "Not listed",
+    "Bachelor / Master",
+    "Embedded systems",
+    "Summer 2027",
+    "#145bc7",
+    "job-boards.greenhouse.io/verkada/jobs/5211595007",
+    "Build and verify firmware features for connected devices. Work with hardware engineers in C, C++ and Go.",
+    "CS or related degree ending by June 2028|Embedded Linux, C, USB, I²C and Yocto experience|Available at headquarters in summer 2027",
+    "List the target board, Linux distribution and interfaces you actually used.",
+    "Visa sponsorship is considered. Discuss timing with the recruiter.",
+    "Build a minimal Linux image with Yocto. Add a small service that records a sensor reading.",
+    "Packaged a [device] service in a Yocto image and verified [N] readings over I²C."
+  ],
+  [
+    "Battery Ventures",
+    "Private Equity Intern",
+    "London, UK",
+    "Finance",
+    "4–6 months",
+    "Open level",
+    "Private equity",
+    "2027",
+    "#195685",
+    "job-boards.greenhouse.io/batteryventures/jobs/5505717008",
+    "Research European software and industrial technology businesses. Size markets, compare competitors and help evaluate buyout opportunities.",
+    "Student or recent graduate with a strong academic record|Full-time availability|Prior banking or investing exposure preferred",
+    "Write a short investment memo on one firm and identify a diligence question.",
+    "The form includes both spring and autumn 2027. Additional European languages are a plus.",
+    "Map ten European medical instrumentation firms in Excel. Segment by product, buyer and sales channel.",
+    "Mapped [N] suppliers in [market] and estimated market size using [method] and [sources]."
+  ],
+  [
+    "Samsung Semiconductor",
+    "SSD Firmware Development Intern",
+    "San Jose, USA",
+    "Tech",
+    "Not listed",
+    "Bachelor / Master",
+    "Embedded systems",
+    "Apply by Feb 11",
+    "#244aa7",
+    "job-boards.greenhouse.io/samsungsemiconductor/jobs/8203058003",
+    "Prototype a firmware update mechanism that limits data-centre downtime. Study the SSD boot process and validate behaviour on multicore systems.",
+    "CS, computer or electrical engineering degree preferred|C, C++ and Python|Real-time operating system knowledge",
+    "Explain the test environment and how you detected missed deadlines.",
+    "Application deadline of 11 February 2027. Samsung limits candidates to 10 applications in six months.",
+    "Model a firmware update state machine in FreeRTOS with simulated storage. Measure how long tasks pause.",
+    "Modelled an SSD update workflow in FreeRTOS and measured [X] ms maximum task delay."
+  ],
   [
     "Figma",
     "Software Engineer Intern",
@@ -238,7 +782,10 @@ const jobs=[
     "job-boards.greenhouse.io/figma/jobs/6152695004",
     "Own a project with a mentor, from scoping through code review and release. Teams span product, infrastructure and security.",
     "General-purpose programming and algorithms|Project experience and collaborative problem solving|Experience using AI coding tools",
-    "Show a feature you shipped. Explain one AI suggestion you rejected and the test that caught the issue."
+    "Show a feature you shipped. Explain one AI suggestion you rejected and the test that caught the issue.",
+    "The form asks for a two-to-four-sentence project description tied to your engineering interests.",
+    "Use browser performance tools to record a slow interaction and repeat after one change.",
+    "Reduced [interaction] latency from [A] to [B] ms in [project], measured over [N] runs."
   ],
   [
     "Maven",
@@ -253,7 +800,10 @@ const jobs=[
     "job-boards.greenhouse.io/mavensecuritiesholdingltd/jobs/8048591",
     "Start in London and explore options market making in Amsterdam from 21 June to 20 August 2027.",
     "Penultimate year of undergraduate or master’s study|Regional work rights required when applying|Only one Maven programme per cycle",
-    "Choose the office carefully. Practise quoting a two-sided market and explaining how new information changes your price."
+    "Choose the office carefully. Practise quoting a two-sided market and explaining how new information changes your price.",
+    "The programme begins in London and includes structured feedback from the trading team.",
+    "Build an Excel option payoff chart. Vary the strike and premium to see how break-even moves.",
+    "Modelled [N] option scenarios in Excel and calculated break-even points for [strategy]."
   ],
   [
     "Synaptrix Labs",
@@ -268,7 +818,10 @@ const jobs=[
     "job-boards.greenhouse.io/synaptrixlabs/jobs/4060252009",
     "Contribute to non-invasive brain interfaces through hardware, signal processing, research or machine learning.",
     "Current engineering, computing, neuroscience or related student|Experience in a relevant area such as embedded systems, Python or ML|Select a track that matches your technical background",
-    "Link to a short recording of a sensor prototype. Label the raw signal, the artifact you removed and the resulting delay."
+    "Link to a short recording of a sensor prototype. Label the raw signal, the artifact you removed and the resulting delay.",
+    "The form asks about working entirely on site in New York, relocation and a preferred start date.",
+    "Use SciPy to filter a public EEG sample and compare frequency spectra before and after filtering.",
+    "Processed [N] EEG segments in Python and measured [X] dB attenuation at [frequency]."
   ],
   [
     "Figure",
@@ -283,7 +836,10 @@ const jobs=[
     "job-boards.greenhouse.io/figureai/jobs/4736969006",
     "Work on platform software for humanoid robots, connecting embedded systems with the wider robotics stack.",
     "Relevant engineering or CS background, graduating within a year|C, C++, Rust or Python|Linux and networking fundamentals",
-    "Use an arm teleoperation demo to explain how you diagnosed latency. Separate the code you wrote from the framework you used."
+    "Use an arm teleoperation demo to explain how you diagnosed latency. Separate the code you wrote from the framework you used.",
+    "Base pay of $40–45 per hour. This team focuses on the platform underneath humanoid robots.",
+    "Use Linux tracing tools on a simulated control loop. Compare median and worst-case latency.",
+    "Measured [N] command cycles on [platform] and traced a latency spike to [cause]."
   ],
   [
     "Verition",
@@ -298,7 +854,10 @@ const jobs=[
     "job-boards.greenhouse.io/veritiongroupllcinternships/jobs/5260610007",
     "Test an investment idea with a portfolio manager, take part in a trading simulation and present your conclusions.",
     "Finance, economics, maths, CS or related studies|Quantitative reasoning and clear writing|Teamwork under time pressure",
-    "Bring a one-page investment thesis. State what evidence would make you change your mind."
+    "Bring a one-page investment thesis. State what evidence would make you change your mind.",
+    "The programme includes a trading simulation. Verition asks candidates to complete assessments and written exercises independently without AI.",
+    "Practise building a three-scenario model in Excel from a public annual report. Complete the employer’s exercises independently.",
+    "Modelled [company] across [N] scenarios and identified [driver] as the largest source of uncertainty."
   ],
   [
     "Heartflow",
@@ -313,7 +872,10 @@ const jobs=[
     "job-boards.greenhouse.io/heartflowinc/jobs/6263395004",
     "Improve cloud infrastructure, delivery pipelines and developer tools used by cardiac imaging teams.",
     "Technical degree with plans to start full-time work in 2028|Software and cloud fundamentals|Interest in Linux, containers and CI/CD",
-    "Show a build pipeline you improved and quantify time saved per run. Explain how you kept failures visible."
+    "Show a build pipeline you improved and quantify time saved per run. Explain how you kept failures visible.",
+    "Estimated pay of $45–60 per hour. The company is interested in potential full-time hires for 2028.",
+    "Containerise a small API with Docker and automate its tests in GitHub Actions.",
+    "Automated [N] checks for a containerised API and reduced build time from [A] to [B]."
   ],
   [
     "Cloudflare",
@@ -328,7 +890,10 @@ const jobs=[
     "job-boards.greenhouse.io/cloudflare/jobs/8245211",
     "Deliver an engineering project and present the results. Winter/spring and summer intakes are listed.",
     "Relevant technical or quantitative study programme|At least 12 weeks full-time, 40 hours a week|London office attendance 3–5 days a week",
-    "Compare latency before and after a change in a small web service. Explain what you measured at the tail of the distribution."
+    "Compare latency before and after a change in a small web service. Explain what you measured at the tail of the distribution.",
+    "The form encourages open-source or personal project links. The team expects a final project presentation.",
+    "Use k6 on a local demo API to compare the median and 95th percentile response times.",
+    "Measured p95 latency over [N] local API requests and evaluated [change] under the same load."
   ],
   [
     "Da Vinci",
@@ -343,7 +908,10 @@ const jobs=[
     "job-boards.greenhouse.io/davinciderivatives/jobs/4196845101",
     "Move from market theory to simulated trading and programming, then apply the techniques on a project.",
     "Graduating in 2028|Maths, physics, engineering or similar field|Strong interest in trading",
-    "Explain an expected-value decision from a game. Include how the answer changes with uncertainty."
+    "Explain an expected-value decision from a game. Include how the answer changes with uncertainty.",
+    "Weeks one to four cover theory and simulated trading. Programming follows in week five, then project work.",
+    "Simulate a simple probability game in NumPy. Compare empirical returns to the analytical expectation.",
+    "Validated an expected-value calculation against [N] simulated rounds and explained the [X] difference."
   ],
   [
     "Neptune Medical",
@@ -358,7 +926,10 @@ const jobs=[
     "job-boards.greenhouse.io/neptunemedical/jobs/4759752005",
     "Evaluate robotic medical devices using hands-on models and clinical feedback during a paid co-op.",
     "Undergraduate or graduate engineering student|Clinical setting and preclinical model experience|Fabrication, electromechanical systems and data analysis",
-    "Describe how user feedback changed a test fixture. Include a drawing and your acceptance criteria."
+    "Describe how user feedback changed a test fixture. Include a drawing and your acceptance criteria.",
+    "Starting pay of $38–45 per hour. The team values work with clinical users and experience evaluating devices.",
+    "Create a CAD drawing of a non-clinical test fixture and write a repeatability protocol for it.",
+    "Built [fixture] and quantified measurement variation across [N] repeat trials."
   ],
   [
     "Astranis",
@@ -373,7 +944,10 @@ const jobs=[
     "job-boards.greenhouse.io/astranis/jobs/4704569006",
     "Develop network and payload software for custom circuit boards, satellites and ground hardware.",
     "Bachelor’s student in a relevant technical field|C++ and Python plus hands-on hardware programming|US citizen, permanent resident or other eligible protected status required",
-    "Check the status restriction first. Include a board bring-up example with a trace showing the failure and fix."
+    "Check the status restriction first. Include a board bring-up example with a trace showing the failure and fix.",
+    "Base pay of $29 per hour. The posting targets current students at four-year universities.",
+    "Use a logic analyser to decode SPI traffic on a development board. Document the clock settings.",
+    "Developed a C++ driver for [peripheral] and verified [N] transactions against captured SPI traces."
   ],
   [
     "Tactile Medical",
@@ -388,7 +962,10 @@ const jobs=[
     "job-boards.greenhouse.io/tactilemedical/jobs/4523831009",
     "Support industrial engineering for home therapy devices in Minnesota. The programme includes time in Minneapolis.",
     "Technical bachelor’s student entering year two, three or four with GPA of 3.0 or higher|US work rights without present or future sponsorship|Full-time availability for all 11 weeks",
-    "Describe a process you measured. Show the bottleneck, your intervention and the change in cycle time."
+    "Describe a process you measured. Show the bottleneck, your intervention and the change in cycle time.",
+    "Pay of $24 per hour. The first three days and final day are at the Minneapolis office.",
+    "Use Excel pivot tables to break down production cycle times by station. Identify the largest delay.",
+    "Timed [N] assembly cycles and isolated a bottleneck accounting for [X]% of total time."
   ],
   [
     "Heartflow",
@@ -403,15 +980,18 @@ const jobs=[
     "job-boards.greenhouse.io/heartflowinc/jobs/6282222004",
     "Build reporting and visualization software for cardiac care with peer review, testing and medical software quality controls.",
     "Master’s in CS, software, biomedical engineering or similar|JavaScript or TypeScript, unit tests and Git|In person for the entire programme",
-    "Share a chart built with synthetic data. Include a test for missing values and explain how you surface uncertainty."
+    "Share a chart built with synthetic data. Include a test for missing values and explain how you surface uncertainty.",
+    "Estimated pay of $45–60 per hour. The role includes peer review and traceability for medical software.",
+    "Use TypeScript and Vitest to check how a chart handles missing measurements and invalid units.",
+    "Built a TypeScript reporting component and covered [N] data-quality cases with unit tests."
   ]
-].map(([name,title,city,field,duration,level,type,age,color,url,summary,requirements,tip])=>({name,title,city,field,duration,level,type,age,color,url,summary,requirements,tip,id:Number(url.split("/").pop())}))
+].map(([name,title,city,field,duration,level,type,age,color,url,summary,requirements,tip,info,practice,cv],index)=>({name,title,city,field,duration,level,type,age,color,url,summary,requirements,tip,info,practice,cv,batch:index<30?"23 Dec 2026":"22 Dec 2026",id:Number(url.split("/").pop())}))
 function logo(j,big=false){
 let mark=[
 '<svg viewBox="0 0 20 30"><path fill="#f24e1e" d="M10 0H5a5 5 0 0 0 0 10h5Z"/><path fill="#ff7262" d="M10 0h5a5 5 0 0 1 0 10h-5Z"/><path fill="#a259ff" d="M10 10H5a5 5 0 0 0 0 10h5Z"/><circle fill="#1abcfe" cx="15" cy="15" r="5"/><path fill="#0acf83" d="M10 20H5a5 5 0 1 0 5 5Z"/></svg>',
  ][j.name==='Figma'?0:1]||'<b style="font-size:20px">'+j.name[0]+'</b>'
 return '<span class="logo '+(big?'big':'')+'" style="background:'+j.color+'">'+mark+'</span>'}
-let state={saved:[],stage:{},notes:{},light:false},page=0,current=0,tab=0,extra=['','',''],timer,scrollPos=0
+let state={saved:[],stage:{},notes:{},light:false},page=0,current=0,tab=0,extra=['','','',''],timer,scrollPos=0
 try{Object.assign(state,JSON.parse(localStorage.getItem('orbit.live.v1')))}catch{}
 function flash(t){clearTimeout(timer);$('#toast').textContent=t;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,2200)}
 function persist(){try{localStorage.setItem('orbit.live.v1',JSON.stringify(state))}catch{flash('Storage unavailable · Changes last this session')}}
@@ -423,7 +1003,7 @@ for(let c of [...new Set(jobs.map(j=>j.city.split(', ')[1]))].sort())place.add(n
 function reset(){q.value=sector.value=place.value='';extra.fill('');sort.selectedIndex=0;render()}
 function go(p){page=p;tab=0;current=-1;document.body.classList.remove('detail');reset();scrollTo(0,0)}
 function closeDetail(){document.body.classList.remove('detail');scrollTo(0,scrollPos)}
-function openJob(id){current=id;tab=0;if(mobile.matches){scrollPos=scrollY;document.body.classList.add('detail');scrollTo(0,0)}render()}
+function openJob(id){panel.scrollTop=0;current=id;tab=0;if(mobile.matches){scrollPos=scrollY;document.body.classList.add('detail');scrollTo(0,0)}render()}
 function save(id){let a=state.saved,i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);flash(i<0?'Added to Saved':'Removed from Saved');persist();render()}
 function bookmark(j){let b=state.saved.includes(j.id);return '<button class="icon '+(b?'on':'')+'" aria-label="'+(b?'Unsave ':'Save ')+j.name+'" aria-pressed="'+b+'" onclick="save('+j.id+')">'+icon('Saved')+'</button>'}
 const stages=['Track application','Preparing','Applied','Interview','Offer','Rejected']
@@ -434,7 +1014,7 @@ $('h1').textContent=['Explore internships','Saved internships','Applications'][p
 $('.hero p').textContent=['Tech, finance and medtech · Curated internships','Your shortlist, ready when you are.','Keep track of every application and next step.'][page]
 let n=extra.filter(Boolean).length
 $('#filters').innerHTML=icon('filter')+'Filters'+(n?' ('+n+')':'')
-let items=jobs.filter(j=>(!page||(page===1?state.saved.includes(j.id):state.stage[j.id]))&&(!sector.value||sector.value===j.field)&&j.city.endsWith(place.value)&&extra.every((v,i)=>!v||(i===0?j.level.includes(v):v===[j.level,j.type,j.duration][i]))&&q.value.toLowerCase().trim().split(/\s+/).every(w=>[j.name,j.title,j.field,j.city,j.summary,j.requirements,j.type,j.level,state.stage[j.id]].join(' ').toLowerCase().includes(w)))
+let items=jobs.filter(j=>(!page||(page===1?state.saved.includes(j.id):state.stage[j.id]))&&(!sector.value||sector.value===j.field)&&j.city.endsWith(place.value)&&extra.every((v,i)=>!v||(i===0?j.level.includes(v):v===[j.level,j.type,j.duration,j.batch][i]))&&q.value.toLowerCase().trim().split(/\s+/).every(w=>[j.name,j.title,j.field,j.city,j.summary,j.requirements,j.type,j.level,j.age,j.info,j.practice,j.tip,state.stage[j.id]].join(' ').toLowerCase().includes(w)))
 if(sort.selectedIndex===1)items.reverse()
 if(sort.selectedIndex===2)items.sort((a,b)=>a.name.localeCompare(b.name))
 $('#count').textContent=items.length+' '+(items.length===1?'opportunity':'opportunities')
@@ -452,9 +1032,9 @@ panel.innerHTML=`<div class="row intro">${logo(j,true)}<div><h2>${j.title}</h2><
 <div class="meta"><span>${icon('pin')}${j.city}</span><span>${icon('time')}${j.duration}</span><span>${icon('cap')}${j.level}</span></div>
 <div class="row actions"><a class="primary" target="_blank" rel="noopener noreferrer" href="https://${j.url}#:~:text=Apply%20for%20this%20job">Apply now ${icon('arrow')}</a><label class="box pick"><select aria-label="Application status" onchange="stage(this.value)">${stages.map((s,i)=>'<option value="'+(i?s:'')+'" '+(v===s?'selected':'')+'>'+(i?s:v?'Stop tracking':s)+'</option>').join('')}</select>${icon('down')}</label></div>
 <div class="row tabs">${['Overview','My notes'].map((s,i)=>'<button class="'+(tab===i?'active':'')+'" onclick="tab='+i+';detail()">'+s+'</button>').join('')}</div>
-${tab?'<textarea aria-label="My notes" placeholder="Questions, contacts, interview prep…"></textarea><small>Notes are stored in this browser only.</small>':`<h3>About the role</h3><div class="copy"><p>${j.summary}</p></div><h3>Requirements</h3><ul class="copy">${j.requirements.split('|').map(t=>'<li>'+t+'</li>').join('')}</ul><div class="tip"><h3 class="row">${icon('spark')}Orbit tip</h3><div class="copy">${j.tip}</div></div>`}
-<small>Form checked 22 Dec 2026 · Availability may change.</small>`
-if(tab){let t=$('textarea');t.value=state.notes[current]||'';t.oninput=()=>{state.notes[current]=t.value;persist()}}
+${tab?'<textarea aria-label="My notes" placeholder="Questions, contacts, interview prep…"></textarea><small>Notes are stored in this browser only.</small>':`<h3>About the role</h3><div class="copy"><p>${j.summary}</p></div><div class="context"><b>${j.age}</b> · ${j.info}</div><h3>Eligibility & skills</h3><ul class="copy">${j.requirements.split('|').map(t=>'<li>'+t+'</li>').join('')}</ul><details class="tip"><summary>Before you apply · Practice & CV</summary><div class="copy"><p><b>Try this.</b> ${j.practice}</p><p><b>Show your work.</b> ${j.tip}</p><p><b>CV example</b></p>“${j.cv}”<small>Only use this if it describes your own work. Replace the brackets with real results.</small></div></details>`}
+<small>Added ${j.batch} · Form checked 23 Dec 2026 · Availability may change.</small>`
+if(!tab){const box=panel.querySelector('details');box.ontoggle=()=>{if(box.open)box.scrollIntoView({block:'nearest'})}}if(tab){let t=$('textarea');t.value=state.notes[current]||'';t.oninput=()=>{state.notes[current]=t.value;persist()}}
 }
 q.oninput=sector.onchange=place.onchange=sort.onchange=()=>{tab=0;render()}
 $('#filters').onclick=()=>{fields.forEach((f,i)=>f.value=extra[i]);dlg.returnValue='';dlg.showModal()}
