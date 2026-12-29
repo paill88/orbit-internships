@@ -223,6 +223,18 @@ details.tip summary{cursor:pointer;font-weight:700;color:var(--accent);font-size
 .tag.focus{color:var(--accent);background:#8c80ff13}
 @media(max-width:1100px){#chips{min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}.topicline.open #chips{flex-wrap:wrap}.topicline.open{align-items:flex-start}}
 @media(max-width:780px){.topics{margin:0 auto 15px}.topics button{font-size:11px;padding:3px 8px}.topicline{gap:2px}#expand{padding:0 4px}.tags .tag{font-size:10px}.job .sub{padding-right:18px}}
+ .actions .markApplied{border:1px solid var(--stroke);color:var(--accent);background:var(--selected);font-weight:700;gap:6px;padding:0 6px}
+.actions .markApplied:hover{background:var(--soft)}
+.actions .statusMenu{flex:0 0 42px;position:relative;padding:0;justify-content:center}
+.statusMenu select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.statusMenu:focus-within{outline:2px solid var(--accent)}
+.statusMenu span{font-size:17px;color:var(--muted);pointer-events:none}
+.actions .tracked{color:var(--accent);font-weight:700}
+.actions .tracked select{width:100%;text-align:center}
+#toast{display:flex;align-items:center;gap:12px;pointer-events:auto}
+#toast button{min-height:28px;padding:0 5px;text-decoration:underline;color:inherit}
+#toast button:hover{background:#8883}
+@media(max-width:390px){.actions{gap:5px}.actions .statusMenu{flex-basis:36px}.actions .markApplied svg{width:14px}.actions .tracked select{padding-left:6px;padding-right:24px}}
 </style></head>
 <body>
 <header><div class="wrap"><button class="brand" onclick="go(0)"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor"><circle cx="20" cy="20" r="13" stroke-width="3.3"/><ellipse cx="20" cy="20" rx="21" ry="6.3" transform="rotate(-39 20 20)" stroke-width="2.1"/><circle cx="33" cy="9" r="3" fill="#b9afff" stroke="none"/></svg>Orbit</button><nav></nav><div class="row"><button id="theme" class="icon" aria-label="Toggle theme"></button><span class="avatar" title="Local profile">ME</span></div></div></header>
@@ -1309,7 +1321,19 @@ let mark=[
 return '<span class="logo '+(big?'big':'')+'" style="background:'+j.color+'">'+mark+'</span>'}
 let state={saved:[],stage:{},notes:{},light:false},page=0,current=0,tab=0,extra=['','','',''],timer,scrollPos=0
 try{Object.assign(state,JSON.parse(localStorage.getItem('orbit.live.v1')))}catch{}
-function flash(t){clearTimeout(timer);$('#toast').textContent=t;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,2200)}
+function flash(t,undo){
+ clearTimeout(timer)
+ const toast=$('#toast')
+ toast.textContent=t
+ if(undo){
+  const button=document.createElement('button')
+  button.textContent='Undo'
+  button.onclick=()=>{toast.hidden=true;undo()}
+  toast.appendChild(button)
+ }
+ toast.hidden=false
+ timer=setTimeout(()=>toast.hidden=true,undo?6500:2200)
+}
 function persist(){try{localStorage.setItem('orbit.live.v1',JSON.stringify(state))}catch{flash('Storage unavailable · Changes last this session')}}
 function theme(){document.documentElement.classList.toggle('light',state.light);$('#theme').innerHTML=icon(state.light?'moon':'sun')}
 $('#theme').onclick=()=>{state.light=!state.light;theme();persist()}
@@ -1358,18 +1382,43 @@ function openJob(id){panel.scrollTop=0;current=id;tab=0;if(mobile.matches){scrol
 function save(id){let a=state.saved,i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);flash(i<0?'Added to Saved':'Removed from Saved');persist();render()}
 function bookmark(j){let b=state.saved.includes(j.id);return '<button class="icon '+(b?'on':'')+'" aria-label="'+(b?'Unsave ':'Save ')+j.name+'" aria-pressed="'+b+'" onclick="save('+j.id+')">'+icon('Saved')+'</button>'}
 const stages=['Track application','Preparing','Applied','Interview','Offer','Rejected']
-function stage(v){if(v)state.stage[current]=v;else delete state.stage[current];flash(v?'Status updated · '+v:'Removed from Applications');persist();render()}
+const submitted=v=>['Applied','Interview','Offer','Rejected'].includes(v)
+let results=[]
+function stage(v){
+ const id=current,old=state.stage[id],pos=results.indexOf(id)
+ if(old===v)return
+ if(v)state.stage[id]=v
+ else delete state.stage[id]
+ const moved=v==='Applied'&&!submitted(old)
+ if(moved)state.latestApplied=id
+ if(page===0&&submitted(v)){
+  if(document.body.classList.contains('detail'))closeDetail()
+  current=results[pos+1]??results[pos-1]??-1
+  panel.scrollTop=0;tab=0
+ }
+ flash(moved?'Moved to Applications':v?'Status updated · '+v:'Removed from Applications',moved?()=>{
+  if(state.stage[id]!==v)return
+  if(old)state.stage[id]=old
+  else delete state.stage[id]
+  if(state.latestApplied===id)delete state.latestApplied
+  if(page===0&&!document.body.classList.contains('detail'))current=id
+  persist();render()
+ }:null)
+ persist();render()
+}
 function render(){
 $('nav').innerHTML=['Explore','Saved','Applications'].map((n,i)=>`<button class="${i===page?'active':''}" onclick="go(${i})">${icon(n)}${n}</button>`).join('')
 $('h1').textContent=['Explore internships','Saved internships','Applications'][page]
 $('.hero p').textContent=['Tech, finance and medtech · Explore by specialty','Your shortlist, ready when you are.','Keep track of every application and next step.'][page]
 let n=extra.filter(Boolean).length
 $('#filters').innerHTML=icon('filter')+'Filters'+(n?' ('+n+')':'')
-let pool=jobs.filter(j=>(!page||(page===1?state.saved.includes(j.id):state.stage[j.id]))&&(!sector.value||sector.value===j.field)&&j.city.endsWith(place.value)&&extra.every((v,i)=>!v||(i===0?j.level.includes(v):i===1?j.topics.includes(v):v===[j.level,j.type,j.duration,j.batch][i]))&&q.value.toLowerCase().trim().split(/\s+/).every(w=>[j.name,j.title,j.field,j.city,j.summary,j.requirements,j.type,j.level,j.age,j.info,...j.topics.map(k=>fieldsByCode[k]),state.stage[j.id]].join(' ').toLowerCase().includes(w)))
+let pool=jobs.filter(j=>(page===0?!submitted(state.stage[j.id]):page===1?state.saved.includes(j.id):state.stage[j.id])&&(!sector.value||sector.value===j.field)&&j.city.endsWith(place.value)&&extra.every((v,i)=>!v||(i===0?j.level.includes(v):i===1?j.topics.includes(v):v===[j.level,j.type,j.duration,j.batch][i]))&&q.value.toLowerCase().trim().split(/\s+/).every(w=>[j.name,j.title,j.field,j.city,j.summary,j.requirements,j.type,j.level,j.age,j.info,...j.topics.map(k=>fieldsByCode[k]),state.stage[j.id]].join(' ').toLowerCase().includes(w)))
 renderTopics(pool)
 let items=pool.filter(j=>topicMatch(j))
+if(page===2&&sort.selectedIndex===0&&state.latestApplied)items.sort((a,b)=>Number(b.id===state.latestApplied)-Number(a.id===state.latestApplied))
 if(sort.selectedIndex===1)items.reverse()
 if(sort.selectedIndex===2)items.sort((a,b)=>a.name.localeCompare(b.name))
+results=items.map(j=>j.id)
 $('#count').textContent=items.length+' '+(items.length===1?'opportunity':'opportunities')
 if(!items.some(j=>j.id===current)){panel.scrollTop=0;current=items[0]?.id??-1;tab=0;if(document.body.classList.contains('detail'))closeDetail()}
 $('#list').innerHTML=items.map(j=>`<div class="job ${current===j.id?'selected':''}"><button onclick="openJob(${j.id})"><span class="row">${logo(j)}<span><span class="title">${j.title}</span><span class="sub">${j.name} &nbsp;·&nbsp; ${j.city==='Singapore, Singapore'?'Singapore':j.city}</span></span></span><span class="tags"><span class="tag focus">${fieldsByCode[j.topics[0]]}</span><span class="tag">${j.duration}</span><span class="tag">${state.stage[j.id]||j.level}</span><span class="age">${j.age}</span></span></button>${bookmark(j)}</div>`).join('')
@@ -1384,7 +1433,9 @@ let j=jobs.find(item=>item.id===current),v=state.stage[current]
 panel.innerHTML=`<div class="row intro">${logo(j,true)}<div><h2>${j.title}</h2><span class="sub">${j.name} &nbsp;·&nbsp; ${j.type}</span></div>${bookmark(j)}</div>
 <div class="meta"><span>${icon('pin')}${j.city==='Singapore, Singapore'?'Singapore':j.city}</span><span>${icon('time')}${j.duration}</span><span>${icon('cap')}${j.level}</span></div>
 <div class="jobTopics">${j.topics.map(k=>'<button aria-pressed="'+picked.includes(k)+'" data-topic="'+k+'" onclick="toggleTopic(this.dataset.topic)">'+fieldsByCode[k]+'</button>').join('')}</div>
-<div class="row actions"><a class="primary" target="_blank" rel="noopener noreferrer" href="https://${j.url}#:~:text=Apply%20for%20this%20job">Apply now ${icon('arrow')}</a><label class="box pick"><select aria-label="Application status" onchange="stage(this.value)">${stages.map((s,i)=>'<option value="'+(i?s:'')+'" '+(v===s?'selected':'')+'>'+(i?s:v?'Stop tracking':s)+'</option>').join('')}</select>${icon('down')}</label></div>
+<div class="row actions"><a class="primary" target="_blank" rel="noopener noreferrer" href="https://${j.url}#:~:text=Apply%20for%20this%20job">Apply now ${icon('arrow')}</a>
+${submitted(v)?'':`<button class="markApplied" onclick="stage('Applied')" title="Mark as applied"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Applied</button>`}
+<label class="box ${submitted(v)?'pick tracked':'statusMenu'}" title="${v||'More statuses'}"><select aria-label="Application status" onchange="stage(this.value)">${stages.map((s,i)=>'<option value="'+(i?s:'')+'" '+(v===s?'selected':'')+'>'+(i?s:v?'Stop tracking':s)+'</option>').join('')}</select>${submitted(v)?icon('down'):'<span aria-hidden="true">•••</span>'}</label></div>
 <div class="row tabs">${['Overview','My notes'].map((s,i)=>'<button class="'+(tab===i?'active':'')+'" onclick="tab='+i+';detail()">'+s+'</button>').join('')}</div>
 ${tab?'<textarea aria-label="My notes" placeholder="Questions, contacts, interview prep…"></textarea><small>Notes are stored in this browser only.</small>':`<h3>About the role</h3><div class="copy"><p>${j.summary}</p></div><div class="context"><b>${j.age}</b>${j.info?' · '+j.info:''}</div><h3>${j.batch==='Engineering 150'?'Skills & study level':'Eligibility & skills'}</h3><ul class="copy">${j.requirements.split('|').map(t=>'<li>'+t+'</li>').join('')}</ul><details class="tip"><summary>Before you apply · Practice & CV</summary><div class="copy">${j.batch==='Engineering 150'?'<small>Suggested exercise for '+j.type.toLowerCase()+'. Choose a project related to '+j.name+' and use only results you can demonstrate.</small>':''}<p><b>Try this.</b> ${j.practice}</p><p><b>Show your work.</b> ${j.tip}</p><p><b>CV example</b></p>“${j.cv}”<small>Only use this if it describes your own work. Replace the brackets with real results.</small></div></details>`}
 <small>Added ${j.batch==='Engineering 150'?'23 Dec 2026':j.batch} · Form checked 23 Dec 2026 · Availability may change.</small>`
