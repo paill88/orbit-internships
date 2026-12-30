@@ -235,6 +235,66 @@ details.tip summary{cursor:pointer;font-weight:700;color:var(--accent);font-size
 #toast button{min-height:28px;padding:0 5px;text-decoration:underline;color:inherit}
 #toast button:hover{background:#8883}
 @media(max-width:390px){.actions{gap:5px}.actions .statusMenu{flex-basis:36px}.actions .markApplied svg{width:14px}.actions .tracked select{padding-left:6px;padding-right:24px}}
+
+/* Company dashboard */
+.dashboard .hero .tools,.dashboard main,.dashboard .topics{display:none}
+#board{padding-bottom:36px}
+#board .tools{margin:0 0 18px}
+#board .box{height:42px}
+#board .pick select{max-width:220px}
+#board .results{color:var(--muted);gap:14px}
+#board .results b{color:var(--text)}
+#board progress{width:110px;height:6px;accent-color:var(--accent);border:0;border-radius:6px;overflow:hidden;background:var(--soft)}
+#board progress::-webkit-progress-bar{background:var(--soft)}
+#board progress::-webkit-progress-value{background:var(--accent);border-radius:6px}
+.sheet{overflow:auto;max-height:max(360px,calc(100dvh - 334px));border:1px solid var(--line);border-radius:15px;background:var(--card);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.sheet table{width:100%;border-collapse:separate;border-spacing:0;text-align:left;font-size:12.5px;line-height:1.45}
+.sheet th,.sheet td{padding:13px 11px;border-bottom:1px solid var(--line);background:var(--cell,var(--card));vertical-align:middle}
+.sheet thead th{position:sticky;top:0;background:var(--soft);z-index:2;color:var(--muted);white-space:nowrap;padding-block:5px;font-size:12px;font-weight:500}
+.sheet tr>:first-child{position:sticky;left:0;z-index:1;border-right:1px solid var(--line);padding-left:16px;width:19%;min-width:192px}
+.sheet thead tr>:first-child{z-index:3}
+.sheet tr>:nth-child(4){min-width:140px}
+.sheet tr>:nth-child(5){min-width:175px;width:19%}
+.sheet tr>:nth-child(6){min-width:145px}
+.sheet tr>:nth-child(7){min-width:140px}
+.sheet tr:last-child td{border-bottom:0}
+.sheet tr:hover,.sheet tr:focus-within{--cell:var(--selected)}
+.sheet button,.sheet a{min-height:30px;padding:0;justify-content:start;font-size:inherit;text-align:left;line-height:inherit}
+.sheet button:hover,.sheet a:hover{background:transparent;color:var(--accent)}
+.sheet th button{width:100%;gap:6px}
+.sheet th[aria-sort]:not([aria-sort="none"]) button,.sheet a,.sheet .roles{color:var(--accent)}
+.sheet a:hover,.sheet .roles:hover{text-decoration:underline}
+.sheet a svg{width:13px;height:13px}
+.sheet .logo{width:32px;height:32px;border-radius:9px}
+.sheet .company{font-weight:600;gap:10px;overflow-wrap:anywhere}
+.sheet .company .logo b{font-size:15px!important}
+.sheet .yn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--muted);font-size:12px;min-height:32px}
+.sheet .yn:has(:checked){color:var(--accent);font-weight:600}
+.sheet input{width:16px;height:16px;accent-color:var(--stroke);margin:0;cursor:pointer}
+.sheet input:focus-visible{outline:2px solid var(--accent)}
+.sheet .tag{display:inline-block;font-size:11.5px}
+.sheet .roles{font-variant-numeric:tabular-nums;justify-content:center;background:var(--soft);min-width:32px}
+.sheet .roles:hover{background:var(--card)}
+.sheet .lookup,.sheet td:last-child,#board small,#coDialog p{color:var(--muted)}
+.sheet .lookup{font-size:11px;display:block}
+#board small{display:block;margin-top:12px;line-height:1.6}
+#coDialog{width:min(520px,92%);max-height:85dvh}
+#coDialog p{font-size:13px;margin:10px 0 18px}
+#coDialog .roleLine{border-top:1px solid var(--line);padding:12px 0;display:flex;align-items:center;gap:12px;justify-content:space-between}
+#coDialog .roleLine button{flex:1;display:block;text-align:left;padding:5px;font-size:13px}
+#coDialog .roleLine small{display:block;color:var(--muted);margin-top:4px}
+#coDialog .roleLine select{height:34px;width:116px;padding:0 8px;appearance:auto;font-size:12px}
+@media(max-width:780px){
+ nav button{padding:0 3px}
+ #board .results{font-size:12px;gap:6px}
+ #board progress{width:56px}
+ #board .pick select{max-width:none}
+ .sheet tr>:first-child{min-width:144px;padding-left:10px;max-width:160px}
+ .sheet .company{gap:6px;font-size:12px}
+ .sheet .logo{width:24px;height:24px;border-radius:7px}
+ .sheet th,.sheet td{padding:10px 8px}
+}
+@media(max-width:520px){nav button svg{display:none}nav button{font-size:12px}.sheet{max-height:62dvh}}
 </style></head>
 <body>
 <header><div class="wrap"><button class="brand" onclick="go(0)"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor"><circle cx="20" cy="20" r="13" stroke-width="3.3"/><ellipse cx="20" cy="20" rx="21" ry="6.3" transform="rotate(-39 20 20)" stroke-width="2.1"/><circle cx="33" cy="9" r="3" fill="#b9afff" stroke="none"/></svg>Orbit</button><nav></nav><div class="row"><button id="theme" class="icon" aria-label="Toggle theme"></button><span class="avatar" title="Local profile">ME</span></div></div></header>
@@ -244,11 +304,21 @@ details.tip summary{cursor:pointer;font-weight:700;color:var(--accent);font-size
 <div id="moreTopics" hidden></div>
 <div id="topicMode" hidden><span>Match</span><button id="allOf">All selected</button><button id="oneOf">Any selected</button><button id="clearTopics">Clear</button></div>
 </section>
-<main class="wrap"><section id="feed"><div class="row between results"><span id="count" aria-live="polite"></span><label class="row"><i data-i="sort"></i><select id="sort" aria-label="Sort"><option>Curated order</option><option>Reverse order</option><option>Company A–Z</option></select></label></div><div id="list"></div></section><div><button id="back" onclick="closeDetail()">← Back to list</button><article class="panel"></article></div></main>
-<dialog><form method="dialog"><div class="row between"><h2>Filters</h2><button class="icon" value="cancel" aria-label="Close">✕</button></div><label>Education<select class="box"><option value="">Any level</option><option>Graduate</option><option>Not specified</option><option>Bachelor</option><option>Master</option><option>PhD</option><option>Final year</option><option>Open level</option></select></label><label>Specialty<select class="box" id="focus"><option value="">All specialties</option><option value="r">Robotics</option><option value="ml">ML for robotics</option><option value="a">Automation</option><option value="h">Hardware</option><option value="p">PCB design</option><option value="d">Chip design</option><option value="s">Software</option><option value="e">Embedded & firmware</option><option value="c">Controls</option><option value="v">Computer vision</option><option value="ai">AI & ML</option><option value="l">FPGA / RTL</option><option value="i">Analog IC</option><option value="y">Physical design</option><option value="t">Test & validation</option><option value="m">Mechatronics</option><option value="w">Power electronics</option><option value="f">RF & telecom</option><option value="b">Biomedical</option><option value="q">Quant & trading</option><option value="j">Investing</option><option value="k">Fintech</option><option value="pm">Operations</option></select></label><label>Duration<select class="box" id="duration"><option value="">Any duration</option></select></label><label>Added to Orbit<select class="box"><option value="">All batches</option><option value="Engineering 150">New · Engineering 150</option><option value="Humanoid Robotics 35">New · Humanoid Robotics 35</option><option value="23 Dec 2026">Previous 30 · Dec 23</option><option value="22 Dec 2026">Original 12 · Dec 22</option></select></label><label>Application channel<select class="box" id="channel"><option value="">All channels</option></select></label><div class="row between"><button value="clear">Reset all</button><button class="primary" value="apply">Show results</button></div></form></dialog><div id="toast" role="status" hidden></div>
+<main class="wrap"><section id="feed"><div class="row between results"><span id="count" aria-live="polite"></span><label class="row"><i data-i="sort"></i><select id="sort" aria-label="Sort"><option>Curated order</option><option>Reverse order</option><option>Company A–Z</option></select></label></div><div id="list"></div></section><div><button id="back" onclick="closeDetail()">← Back to list</button><article class="panel"></article></div></main><section id="board" class="wrap" hidden aria-label="Company dashboard">
+<div class="tools"><label class="box search"><i data-i="search"></i><input id="coSearch" type="search" placeholder="Search companies, products, CEOs or locations" aria-label="Search companies"><kbd>/</kbd></label>
+<label class="box pick"><select id="coField" aria-label="Company field"><option value="">All fields</option></select><i data-i="down"></i></label>
+<label class="box pick"><select id="coStatus" aria-label="Applied status"><option value="">All statuses</option><option value="yes">Applied</option><option value="no">Not applied</option></select><i data-i="down"></i></label>
+<button class="box" id="coReset">Reset</button></div>
+<div class="row between results" aria-live="polite"><span id="coCount"></span><span class="row"><span id="coTotal"></span><progress aria-label="Companies applied to" id="coProgress"></progress></span></div>
+<div class="sheet" role="region" aria-label="Companies, scroll for more columns" tabindex="0"><table aria-label="Internship companies"><thead></thead><tbody></tbody></table><div class="empty" id="noCo" hidden>No matching companies. <button class="box" onclick="resetCompanies()">Clear filters</button></div></div>
+<small>Check Applied for applications made outside Orbit. Tracked submissions count automatically. Select a company to manage its roles. Changes stay in this browser.<br>Locations include hiring sites. Leadership details can change. Careers opens the employer’s listings. LinkedIn searches are labeled separately from profile links.</small>
+</section>
+<dialog><form method="dialog"><div class="row between"><h2>Filters</h2><button class="icon" value="cancel" aria-label="Close">✕</button></div><label>Education<select class="box"><option value="">Any level</option><option>Graduate</option><option>Not specified</option><option>Bachelor</option><option>Master</option><option>PhD</option><option>Final year</option><option>Open level</option></select></label><label>Specialty<select class="box" id="focus"><option value="">All specialties</option><option value="r">Robotics</option><option value="ml">ML for robotics</option><option value="a">Automation</option><option value="h">Hardware</option><option value="p">PCB design</option><option value="d">Chip design</option><option value="s">Software</option><option value="e">Embedded & firmware</option><option value="c">Controls</option><option value="v">Computer vision</option><option value="ai">AI & ML</option><option value="l">FPGA / RTL</option><option value="i">Analog IC</option><option value="y">Physical design</option><option value="t">Test & validation</option><option value="m">Mechatronics</option><option value="w">Power electronics</option><option value="f">RF & telecom</option><option value="b">Biomedical</option><option value="q">Quant & trading</option><option value="j">Investing</option><option value="k">Fintech</option><option value="pm">Operations</option></select></label><label>Duration<select class="box" id="duration"><option value="">Any duration</option></select></label><label>Added to Orbit<select class="box"><option value="">All batches</option><option value="Engineering 150">New · Engineering 150</option><option value="Humanoid Robotics 35">New · Humanoid Robotics 35</option><option value="23 Dec 2026">Previous 30 · Dec 23</option><option value="22 Dec 2026">Original 12 · Dec 22</option></select></label><label>Application channel<select class="box" id="channel"><option value="">All channels</option></select></label><div class="row between"><button value="clear">Reset all</button><button class="primary" value="apply">Show results</button></div></form></dialog><dialog id="coDialog" aria-labelledby="coTitle"></dialog><div id="toast" role="status" hidden></div>
 <script>
 const $=s=>document.querySelector(s)
 const paths={
+Dashboard:'M3 4h18v16H3z M3 9h18M10 9v11M3 14h18',
+out:'M6 18 18 6M7 6h11v11',
 Explore:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M16 8l-2.6 5.4L8 16l2.6-5.4Z',
 Saved:'M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z',
 Applications:'M3 7h18v13H3z M9 7V4h6v3M3 12q9 3 18 0M12 12v3',
@@ -1381,7 +1451,9 @@ $('#oneOf').onclick=()=>{anyTopic=true;render()}
 $('#allOf').onclick=()=>{anyTopic=false;render()}
 $('#clearTopics').onclick=()=>{picked=[];anyTopic=false;render()}
 function reset(){industry="";picked=[];anyTopic=false;expandTopics=false;q.value=sector.value=place.value='';extra.fill('');sort.selectedIndex=0;render()}
-function go(p){page=p;tab=0;current=-1;document.body.classList.remove('detail');reset();scrollTo(0,0)}
+function go(p){
+ if(p===3||location.hash==='#dashboard')history.replaceState(null,'',p===3?'#dashboard':location.pathname+location.search)
+ page=p;tab=0;current=-1;document.body.classList.remove('detail');reset();scrollTo(0,0)}
 function closeDetail(){document.body.classList.remove('detail');scrollTo(0,scrollPos)}
 function openJob(id){panel.scrollTop=0;current=id;tab=0;if(mobile.matches){scrollPos=scrollY;document.body.classList.add('detail');scrollTo(0,0)}render()}
 function save(id){let a=state.saved,i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1);flash(i<0?'Added to Saved':'Removed from Saved');persist();render()}
@@ -1413,7 +1485,14 @@ function stage(v){
 }
 function inCurrentView(j){return page===0?!submitted(state.stage[j.id]):page===1?state.saved.includes(j.id):state.stage[j.id]}
 function render(){
-$('nav').innerHTML=['Explore','Saved','Applications'].map((n,i)=>`<button class="${i===page?'active':''}" onclick="go(${i})">${icon(n)}${n}</button>`).join('')
+$('nav').innerHTML=['Explore','Saved','Applications','Dashboard'].map((n,i)=>`<button class="${i===page?'active':''}" onclick="go(${i})">${icon(n)}${n}</button>`).join('')
+document.body.classList.toggle('dashboard',page===3)
+$('#board').hidden=page!==3
+if(page===3){
+ $('h1').textContent='Company dashboard'
+ $('.hero p').textContent='Track your applications and explore the companies hiring across Orbit.'
+ drawCompanies();return
+}
 $('h1').textContent=['Explore internships','Saved internships','Applications'][page]
 $('.hero p').textContent=['Tech, finance and medtech · Explore by specialty','Your shortlist, ready when you are.','Keep track of every application and next step.'][page]
 let n=extra.filter(Boolean).length
@@ -1468,8 +1547,656 @@ $('#filters').onclick=()=>{
  }
  fields.forEach((f,i)=>f.value=extra[i]);dlg.returnValue='';dlg.showModal()}
 dlg.onclose=()=>{if(dlg.returnValue==='apply'){extra=fields.map(f=>f.value);render()}if(dlg.returnValue==='clear')reset()}
-document.onkeydown=e=>{if(dlg.open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='/'){e.preventDefault();if(document.body.classList.contains('detail'))closeDetail();q.focus()}if(e.key==='Escape'&&document.body.classList.contains('detail'))closeDetail()}
+document.onkeydown=e=>{if(coDialog.open||dlg.open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='/'){e.preventDefault();if(document.body.classList.contains('detail'))closeDetail();(page===3?coSearch:q).focus()}if(e.key==='Escape'&&document.body.classList.contains('detail'))closeDetail()}
 mobile.onchange=()=>document.body.classList.remove('detail')
+// Company records are keyed by employer, independent of listing order.
+const directory={
+ "Rugged Robotics": [
+  "Construction robotics",
+  "Autonomous floor layout robots",
+  "Derrick Morse",
+  "Houston"
+ ],
+ "Samsung Research America": [
+  "Consumer electronics",
+  "Mobile AI, robotics and connected devices",
+  "Wonil Roh (president)",
+  "Mountain View · Plano"
+ ],
+ "Atoms": [
+  "Robotics",
+  "Autonomous logistics and industrial robots",
+  "Travis Kalanick",
+  "San Francisco · Pittsburgh",
+  "traviskalanick"
+ ],
+ "Divergent": [
+  "Manufacturing",
+  "3D-printed structures and automated assembly",
+  "Lukas Czinger",
+  "Torrance"
+ ],
+ "Neuralink": [
+  "Neurotechnology",
+  "Implantable brain interfaces and surgical robots",
+  "Elon Musk",
+  "Austin · South San Francisco"
+ ],
+ "Agile Robots": [
+  "Robotics",
+  "Robotic arms and factory automation",
+  "Zhaopeng Chen",
+  "Munich · Kaufbeuren"
+ ],
+ "Morph": [
+  "Neurotechnology",
+  "EEG models for prosthetic control",
+  "Pranai Reddy",
+  "New York"
+ ],
+ "DoorDash Labs": [
+  "Delivery robotics",
+  "Autonomous delivery vehicles",
+  "Tony Xu (DoorDash)",
+  "San Francisco · Sunnyvale · Oakland",
+  "xutony"
+ ],
+ "Figure": [
+  "Humanoid robotics",
+  "Figure humanoids and Helix AI",
+  "Brett Adcock",
+  "San Jose",
+  "brettadcock"
+ ],
+ "Stack AV": [
+  "Autonomous driving",
+  "Self-driving freight trucks",
+  "Bryan Salesky",
+  "Pittsburgh"
+ ],
+ "AON3D": [
+  "3D printing",
+  "Industrial polymer printers and materials",
+  "Randeep Singh",
+  "Montréal"
+ ],
+ "Faraday Future": [
+  "Electric vehicles",
+  "FF 91 electric vehicles and robotics",
+  "YT Jia",
+  "Los Angeles · Hanford"
+ ],
+ "Ai2": [
+  "AI research",
+  "OLMo language models and robotics research",
+  "Peter Clark (interim)",
+  "Seattle"
+ ],
+ "SharkNinja": [
+  "Consumer electronics",
+  "Shark vacuums and Ninja kitchen appliances",
+  "Mark Barrocas",
+  "Needham · London"
+ ],
+ "Astera Labs": [
+  "Semiconductors",
+  "PCIe retimers and data center switches",
+  "Jitendra Mohan",
+  "San Jose · Toronto · Irvine"
+ ],
+ "XPENG": [
+  "Electric vehicles",
+  "Smart EVs and driver assistance",
+  "He Xiaopeng",
+  "Guangzhou · Santa Clara"
+ ],
+ "Amperesand": [
+  "Power electronics",
+  "Solid-state transformers",
+  "Brian Dow",
+  "Singapore · USA"
+ ],
+ "SiTime": [
+  "Semiconductors",
+  "MEMS oscillators and timing chips",
+  "Rajesh Vashist",
+  "Santa Clara · Ottawa · Tempe"
+ ],
+ "DiDi": [
+  "Mobility",
+  "Ride hailing and autonomous driving",
+  "Will Wei Cheng",
+  "Beijing · San Jose"
+ ],
+ "Lila Sciences": [
+  "AI research",
+  "Automated science labs and AI models",
+  "Geoffrey von Maltzahn",
+  "Cambridge, MA",
+  "geoffrey-von-maltzahn-7a6b755a"
+ ],
+ "Rocket Lab": [
+  "Space",
+  "Electron rockets and spacecraft components",
+  "Peter Beck",
+  "Long Beach · Auckland · Toronto",
+  "peter-beck-ab7b63b"
+ ],
+ "Bot Auto": [
+  "Autonomous driving",
+  "Driverless freight trucks",
+  "Xiaodi Hou",
+  "Houston"
+ ],
+ "Neptune Medical": [
+  "Medical devices",
+  "Endoscopic instruments and surgical robotics",
+  "Alex Tilson",
+  "Burlingame"
+ ],
+ "Astranis": [
+  "Space",
+  "MicroGEO communications satellites",
+  "John Gedmark",
+  "San Francisco",
+  "johngedmark"
+ ],
+ "Rendezvous Robotics": [
+  "Space",
+  "In-orbit assembly and docking systems",
+  "Joe Landon",
+  "Golden, CO",
+  "joelandon"
+ ],
+ "Pronto": [
+  "Autonomous driving",
+  "Autonomous haulage for mining",
+  "Travis Kalanick (Atoms)",
+  "San Francisco · Nova Lima",
+  "traviskalanick"
+ ],
+ "STARK": [
+  "Defense",
+  "Uncrewed aerial systems",
+  "Uwe Horstmann",
+  "Berlin · Munich"
+ ],
+ "Fanatics Collectibles": [
+  "Collectibles",
+  "Topps trading cards and collectibles",
+  "Mike Mahan",
+  "New York · Sunnyvale"
+ ],
+ "DMC": [
+  "Automation",
+  "Factory controls and test systems",
+  "Frank Riordan",
+  "Chicago · Seattle"
+ ],
+ "Muon Space": [
+  "Space",
+  "Earth observation satellites and data",
+  "Jonny Dyer",
+  "Mountain View · San Jose",
+  "jonny-dyer-1870085"
+ ],
+ "Mesh Optical Technologies": [
+  "Photonics",
+  "Optical transceivers for AI infrastructure",
+  "Travis Brashears",
+  "Gardena"
+ ],
+ "Lightmatter": [
+  "Photonics",
+  "Photonic interconnects for AI chips",
+  "Nick Harris",
+  "Mountain View · Boston",
+  "nicholas-harris-67403a24"
+ ],
+ "Anduril": [
+  "Defense",
+  "Lattice software and autonomous systems",
+  "Brian Schimpf",
+  "Costa Mesa · Atlanta"
+ ],
+ "Freeform": [
+  "3D printing",
+  "Automated metal printing systems",
+  "Erik Palitsch",
+  "Los Angeles"
+ ],
+ "Peak Energy": [
+  "Energy storage",
+  "Sodium-ion grid batteries",
+  "Landon Mossburg",
+  "Denver · Burlingame"
+ ],
+ "Spaceium": [
+  "Space",
+  "Orbital refueling infrastructure",
+  "Ashi Dissanayake",
+  "Ottawa"
+ ],
+ "Varda Space Industries": [
+  "Space",
+  "Microgravity manufacturing and return capsules",
+  "Will Bruey",
+  "El Segundo",
+  "will-bruey-8a2b5040"
+ ],
+ "Planet": [
+  "Space",
+  "Satellite imagery and geospatial analytics",
+  "Will Marshall",
+  "San Francisco · Berlin"
+ ],
+ "BETA Technologies": [
+  "Aviation",
+  "Electric aircraft and charging stations",
+  "Kyle Clark",
+  "South Burlington"
+ ],
+ "Castelion": [
+  "Defense",
+  "Hypersonic flight systems",
+  "Bryon Hargis",
+  "Torrance",
+  "hargsb"
+ ],
+ "SpaceX": [
+  "Space",
+  "Falcon launch vehicles and Starlink",
+  "Elon Musk",
+  "Starbase · Hawthorne · Redmond"
+ ],
+ "DensityAI": [
+  "AI infrastructure",
+  "AI computing hardware and systems",
+  "Ganesh Venkataramanan",
+  "Mountain View"
+ ],
+ "SK hynix memory solutions": [
+  "Semiconductors",
+  "SSD controllers and storage firmware",
+  "",
+  "San Jose"
+ ],
+ "Ambiq": [
+  "Semiconductors",
+  "Low-power Apollo microcontrollers",
+  "Fumihide Esaka",
+  "Austin"
+ ],
+ "Samsung Semiconductor": [
+  "Semiconductors",
+  "Memory, image sensors and foundry services",
+  "Paul Cho (US president)",
+  "San Jose · Hwaseong"
+ ],
+ "HPR": [
+  "Fintech",
+  "Low-latency trading infrastructure",
+  "Anthony Amicangioli",
+  "Needham"
+ ],
+ "Path Robotics": [
+  "Industrial robotics",
+  "Autonomous welding cells",
+  "Andy Lonsberry",
+  "Columbus, OH"
+ ],
+ "Lunar Energy": [
+  "Energy storage",
+  "Home batteries and grid software",
+  "Kunal Girotra",
+  "Mountain View · London"
+ ],
+ "Tenstorrent": [
+  "Semiconductors",
+  "AI accelerators and RISC-V processors",
+  "Jim Keller",
+  "Toronto · Austin",
+  "jimbkeller"
+ ],
+ "Ginkgo Bioworks": [
+  "Biotechnology",
+  "Cell engineering and lab automation",
+  "Jason Kelly",
+  "Boston · Emeryville",
+  "jrkelly2"
+ ],
+ "Inversion": [
+  "Space",
+  "Reentry vehicles for orbital delivery",
+  "Justin Fiaschetti",
+  "Los Angeles"
+ ],
+ "Rocket Factory Augsburg": [
+  "Space",
+  "RFA ONE orbital launch vehicle",
+  "Alexander Dahm",
+  "Augsburg"
+ ],
+ "Formlabs": [
+  "3D printing",
+  "Form resin printers and Fuse powder printers",
+  "Max Lobovsky",
+  "Somerville · Berlin"
+ ],
+ "Deliveroo": [
+  "Delivery",
+  "Food and grocery delivery",
+  "Tony Xu (DoorDash)",
+  "London",
+  "xutony"
+ ],
+ "Tactile Medical": [
+  "Medical devices",
+  "Flexitouch compression therapy systems",
+  "Dan Reuvers",
+  "Minneapolis · New Brighton"
+ ],
+ "DV Trading": [
+  "Trading",
+  "Proprietary trading and liquidity services",
+  "Jared Vegosen",
+  "Chicago · London"
+ ],
+ "DRW": [
+  "Trading",
+  "Proprietary trading and market making",
+  "Don Wilson",
+  "Chicago · London"
+ ],
+ "Point72": [
+  "Asset management",
+  "Equities, macro and quantitative strategies",
+  "Steve Cohen",
+  "Stamford · New York · London"
+ ],
+ "Verition": [
+  "Asset management",
+  "Multi-strategy investment funds",
+  "Nicholas Maounis",
+  "Greenwich · New York · London"
+ ],
+ "Graham Capital": [
+  "Asset management",
+  "Systematic and discretionary macro funds",
+  "Brian Douglas",
+  "Rowayton · London"
+ ],
+ "Verkada": [
+  "Security",
+  "Cloud cameras and access control",
+  "Filip Kaliszan",
+  "San Mateo",
+  "kaliszan"
+ ],
+ "Dataiku": [
+  "Enterprise AI",
+  "Data science and AI development platform",
+  "Florian Douetteau",
+  "New York · Paris",
+  "fdouetteau"
+ ],
+ "Marshall Wace": [
+  "Asset management",
+  "Equity funds and systematic strategies",
+  "Ian Wace",
+  "London · New York"
+ ],
+ "Heartflow": [
+  "Medical devices",
+  "Coronary CT analysis and FFRCT",
+  "John Farquhar",
+  "Mountain View · San Francisco"
+ ],
+ "MerQube": [
+  "Fintech",
+  "Index calculation and analytics",
+  "Vinit Srivastava",
+  "New York · London",
+  "srivastavav"
+ ],
+ "AtriCure": [
+  "Medical devices",
+  "Cardiac ablation and appendage clips",
+  "Michael Carrel",
+  "Mason, OH"
+ ],
+ "Addepar": [
+  "Fintech",
+  "Wealth management and portfolio analytics",
+  "Eric Poirier",
+  "New York · Mountain View"
+ ],
+ "Battery Ventures": [
+  "Venture capital",
+  "Technology venture and growth funds",
+  "",
+  "Boston · San Francisco · London"
+ ],
+ "Figma": [
+  "Design software",
+  "Figma Design, FigJam and Dev Mode",
+  "Dylan Field",
+  "San Francisco · London",
+  "dylanfield"
+ ],
+ "Maven": [
+  "Trading",
+  "Options market making and proprietary trading",
+  "Ian Toon",
+  "London · Amsterdam"
+ ],
+ "Synaptrix Labs": [
+  "Neurotechnology",
+  "Noninvasive brain interfaces",
+  "Aryan Govil",
+  "New York"
+ ],
+ "Cloudflare": [
+  "Cloud infrastructure",
+  "CDN, network security and Workers",
+  "Matthew Prince",
+  "San Francisco · London",
+  "mprince"
+ ],
+ "Da Vinci": [
+  "Trading",
+  "Options and derivatives market making",
+  "Jiteshu Godara",
+  "Amsterdam"
+ ],
+ "NEURA Robotics": [
+  "Humanoid robotics",
+  "4NE1 humanoids and MAiRA robot arms",
+  "David Reger",
+  "Metzingen · Riederich · Stuttgart"
+ ],
+ "Physical Intelligence": [
+  "Robotics AI",
+  "General-purpose robot control models",
+  "Karol Hausman",
+  "San Francisco",
+  "karolhausman"
+ ],
+ "Skild AI": [
+  "Robotics AI",
+  "Skild Brain robot foundation model",
+  "Deepak Pathak",
+  "Pittsburgh · San Mateo",
+  "pathak22"
+ ],
+ "Persona AI": [
+  "Humanoid robotics",
+  "Industrial humanoids for shipbuilding",
+  "Nicolaus Radford",
+  "Houston",
+  "nicolaus-radford-375b9865"
+ ],
+ "Flexion": [
+  "Robotics AI",
+  "Humanoid locomotion and manipulation software",
+  "Nikita Rudin",
+  "Zürich · San Francisco"
+ ],
+ "Sharpa": [
+  "Robotics",
+  "Dexterous robot hands and humanoids",
+  "",
+  "Singapore · Mountain View"
+ ],
+ "Holiday Robotics": [
+  "Humanoid robotics",
+  "Humanoid systems and robot learning",
+  "Song Ki-young",
+  "Seoul · Mountain View"
+ ],
+ "LimX Dynamics": [
+  "Humanoid robotics",
+  "Legged robots and humanoid platforms",
+  "Wei Zhang",
+  "Shenzhen"
+ ],
+ "Galaxea AI": [
+  "Robotics",
+  "Dual-arm mobile robots and embodied AI",
+  "Gao Jiyang",
+  "Shenzhen"
+ ],
+ "Beijing Innovation Center of Humanoid Robotics": [
+  "Humanoid robotics",
+  "Tiangong humanoids and training datasets",
+  "Xiong Youjun",
+  "Beijing"
+ ],
+ "X Square Robot (自变量机器人)": [
+  "Robotics AI",
+  "Embodied AI models and service robots",
+  "Wang Qian",
+  "Beijing"
+ ],
+ "AGIBOT": [
+  "Humanoid robotics",
+  "Humanoids and robot training platforms",
+  "Deng Taihua",
+  "Shanghai · Shenzhen"
+ ],
+ "Dexmate": [
+  "Robotics",
+  "Mobile manipulation robots",
+  "Tao Chen",
+  "Singapore",
+  "tctaochen"
+ ],
+ "RLWRLD": [
+  "Robotics AI",
+  "Robot foundation models for industry",
+  "Junghee Ryu",
+  "Seoul · Tokyo",
+  "junghee-ryu-5376623"
+ ],
+ "Dyna Robotics": [
+  "Robotics",
+  "General-purpose manipulation models",
+  "Lindon Gao",
+  "Redwood City"
+ ]
+}
+const companies=[]
+const groups=new Map()
+for(const job of jobs){
+ if(!groups.has(job.name)){
+  const [field,products,leader,locations,profile]=directory[job.name]||[job.field,job.type,'',job.city]
+  const url=job.url.replace(/\/jobs\/\d+$/,'').replace(/\/offer\/.+$/,'').replace(/\/position\/.+$/,'').replace(/^(jobs\.ashbyhq\.com\/[^/]+|herp\.careers\/v1\/[^/]+|flexion\.ai\/careers|holiday-robotics\.com\/ko\/careers|sharpa\.com\/pages\/jobs)\/.+$/,'$1')
+  const c={name:job.name,field,products,leader,locations,profile,url,roles:[],index:companies.length}
+  companies.push(c);groups.set(job.name,c)
+ }
+ groups.get(job.name).roles.push(job)
+}
+state.companyApplied??={}
+const coSearch=$('#coSearch'),coField=$('#coField'),coStatus=$('#coStatus'),coDialog=$('#coDialog')
+for(const f of [...new Set(companies.map(c=>c.field))].sort())coField.add(new Option(f,f))
+const coColumns=['Company','Applied','Roles','Field','Main products','CEO · LinkedIn','Main locations','Careers']
+let coSort=0,coDir=1
+const roleApplied=c=>c.roles.some(j=>submitted(state.stage[j.id]))
+const hasApplied=c=>!!state.companyApplied[c.name]||roleApplied(c)
+const coKey=c=>[c.name,+hasApplied(c),c.roles.length,c.field,c.products,c.leader,c.locations][coSort]
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function resetCompanies(){
+ coSearch.value=coField.value=coStatus.value=''
+ coSort=0;coDir=1;$('.sheet').scrollLeft=0;drawCompanies(true)
+}
+function orderCompanies(k){
+ coDir=coSort===k?-coDir:k===1||k===2?-1:1;coSort=k;drawCompanies(true)
+}
+function markCompany(i,checked){
+ const c=companies[i]
+ if(!checked&&roleApplied(c)){
+  $('#check'+i).checked=true;showRoles(i,true);return
+ }
+ if(checked)state.companyApplied[c.name]=true
+ else delete state.companyApplied[c.name]
+ persist();drawCompanies()
+ $('#check'+i)?.focus({preventScroll:true})
+}
+function drawCompanies(top=false){
+ const words=coSearch.value.toLowerCase().trim().split(/\s+/)
+ const rows=companies.filter(c=>(!coField.value||c.field===coField.value)&&(!coStatus.value||hasApplied(c)===(coStatus.value==='yes'))&&words.every(w=>[c.name,c.field,c.products,c.leader,c.locations,...c.roles.map(j=>j.city+' '+j.title)].join(' ').toLowerCase().includes(w)))
+ rows.sort((a,b)=>{
+  const x=coKey(a),y=coKey(b)
+  return coDir*(typeof x==='number'?x-y:x.localeCompare(y))||a.name.localeCompare(b.name)
+ })
+ const total=companies.filter(hasApplied).length
+ $('#coCount').innerHTML='<b>'+rows.length+'</b> companies · '+rows.reduce((n,c)=>n+c.roles.length,0)+' roles'
+ $('#coTotal').innerHTML='<b>'+total+' / '+companies.length+'</b> applied'
+ $('#coProgress').max=companies.length;$('#coProgress').value=total
+ $('.sheet thead').innerHTML='<tr>'+coColumns.map((t,k)=>k===7?'<th scope="col">Careers</th>':'<th scope="col" aria-sort="'+(k!==coSort?'none':coDir===1?'ascending':'descending')+'"><button onclick="orderCompanies('+k+')">'+t+' <span aria-hidden="true">'+(k!==coSort?'↕':coDir===1?'↑':'↓')+'</span></button></th>').join('')+'</tr>'
+ $('.sheet tbody').innerHTML=rows.map(c=>{
+  const i=c.index,yes=hasApplied(c),name=esc(c.name)
+  const link='https://www.linkedin.com/'+(c.profile?'in/'+c.profile+'/':'search/results/people/?keywords='+encodeURIComponent(c.leader?c.leader.split(' (')[0]+' '+c.name:c.name+' CEO'))
+  return `<tr><td><button class="company" onclick="showRoles(${i})">${logo(c.roles[0])}<span>${name}</span></button></td>
+  <td><label class="yn"><input id="check${i}" type="checkbox" aria-label="Applied to ${name}" ${yes?'checked':''} onchange="markCompany(${i},this.checked)">${yes?'Yes':'No'}</label></td>
+  <td><button class="roles" aria-label="View ${name} roles" onclick="showRoles(${i})">${c.roles.length}</button></td>
+  <td><span class="tag focus">${esc(c.field)}</span></td><td>${esc(c.products)}</td>
+  <td><a target="_blank" rel="noopener noreferrer" href="${link}"><span>${esc(c.leader||'Find CEO')}${c.profile?'':'<span class="lookup">LinkedIn search</span>'}</span>${icon('out')}</a></td>
+  <td>${esc(c.locations)}</td><td><a target="_blank" rel="noopener noreferrer" aria-label="${name} careers" href="https://${esc(c.url)}">Jobs ${icon('out')}</a></td></tr>`
+ }).join('')
+ $('#noCo').hidden=!!rows.length
+ if(top)$('.sheet').scrollTop=0
+}
+function showRoles(i,explain=false){
+ const c=companies[i]
+ coDialog.innerHTML=`<div class="row between"><h2 id="coTitle">${esc(c.name)}</h2><button class="icon" onclick="coDialog.close()" aria-label="Close">✕</button></div>
+ <p>${explain?'This company has submitted roles. To uncheck it, clear their statuses and any outside application.':'Select a role to open its details or change its status here.'}</p>
+ <label class="row" style="display:flex"><input style="width:16px;height:16px;accent-color:var(--stroke)" type="checkbox" ${state.companyApplied[c.name]?'checked':''} onchange="outside(${i},this.checked)"> Applied outside Orbit</label>`+
+ c.roles.map((j,k)=>`<div class="roleLine"><button onclick="seeRole(${i},${k})">${esc(j.title)}<small>${esc(j.city)} ↗</small></button><select class="box" aria-label="Status for ${esc(j.title)}" onchange="companyStage(${i},${k},this.value)">${stages.map((v,n)=>'<option value="'+(n?v:'')+'" '+(state.stage[j.id]===v?'selected':'')+'>'+(n?v:'Untracked')+'</option>').join('')}</select></div>`).join('')
+ if(!coDialog.open)coDialog.showModal()
+ coDialog.scrollTop=0
+}
+function outside(i,yes){
+ const name=companies[i].name
+ if(yes)state.companyApplied[name]=true
+ else delete state.companyApplied[name]
+ persist();drawCompanies()
+}
+function companyStage(i,k,value){
+ const id=companies[i].roles[k].id
+ if(value)state.stage[id]=value
+ else delete state.stage[id]
+ if(value==='Applied')state.latestApplied=id
+ persist();drawCompanies()
+}
+function seeRole(i,k){
+ const j=companies[i].roles[k]
+ coDialog.close();go(submitted(state.stage[j.id])?2:0);openJob(j.id)
+}
+coSearch.oninput=coField.onchange=coStatus.onchange=()=>drawCompanies(true)
+$('#coReset').onclick=resetCompanies
+
+if(location.hash==='#dashboard')page=3
 render()
 // Procedural orbital horizon
 function sky(){
