@@ -295,6 +295,26 @@ details.tip summary{cursor:pointer;font-weight:700;color:var(--accent);font-size
  .sheet th,.sheet td{padding:10px 8px}
 }
 @media(max-width:520px){nav button svg{display:none}nav button{font-size:12px}.sheet{max-height:62dvh}}
+nav{overflow-x:auto;scrollbar-width:thin}nav button{white-space:nowrap}
+@media(max-width:940px){nav button svg{display:none}nav{gap:4px}}
+@media(max-width:520px){nav button{font-size:11px}nav{gap:1px}}
+#radar{padding:6px 0 72px}
+.edition{display:grid;grid-template-columns:3fr 1fr;text-align:left;gap:5%;padding:30px 3%;border:1px solid var(--line);border-radius:18px;background:var(--card);margin-bottom:18px}
+.edition:first-child{background:linear-gradient(125deg,var(--selected),var(--card));border-top:3px solid var(--stroke)}
+.edition:hover{border-color:var(--stroke)}
+#radar small{color:var(--accent);font:600 11px/1.6 Inter,Arial;letter-spacing:.11em;text-transform:uppercase}
+#radar h2{font:normal clamp(26px,3vw,42px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:14px 0}
+#radar p{font-size:15px;line-height:1.7;margin:12px 0 20px;color:var(--muted)}
+.edition strong,.story>a,.picks b{color:var(--accent)}
+.picks{font-size:15px;border-left:1px solid var(--line);padding-left:12%}
+.picks div{padding-top:15px}.picks b{margin-right:9px;font-size:12px}
+.story{max-width:760px;margin:auto;overflow-wrap:anywhere}
+.story>a{width:fit-content;margin:0 0 20px;padding:0}
+.story section{padding:32px 0;border-top:1px solid var(--line)}
+.story h3{font-size:23px;line-height:1.3;margin:10px 0;text-transform:none;letter-spacing:-.03em;color:var(--text)}
+.story .row{flex-wrap:wrap}.story p b{color:var(--text)}
+#radar .asof{font-size:13px;padding:12px 16px;background:var(--soft);border-radius:10px}
+@media(max-width:690px){.edition{display:block;padding:22px}.picks{border:0;border-top:1px solid var(--line);padding:14px 0 0;margin-top:18px}.picks div{display:inline-block;margin-right:12px;font-size:12px;padding-top:8px}.picks small{display:block}}
 </style></head>
 <body>
 <header><div class="wrap"><button class="brand" onclick="go(0)"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor"><circle cx="20" cy="20" r="13" stroke-width="3.3"/><ellipse cx="20" cy="20" rx="21" ry="6.3" transform="rotate(-39 20 20)" stroke-width="2.1"/><circle cx="33" cy="9" r="3" fill="#b9afff" stroke="none"/></svg>Orbit</button><nav></nav><div class="row"><button id="theme" class="icon" aria-label="Toggle theme"></button><span class="avatar" title="Local profile">ME</span></div></div></header>
@@ -313,10 +333,13 @@ details.tip summary{cursor:pointer;font-weight:700;color:var(--accent);font-size
 <div class="sheet" role="region" aria-label="Companies, scroll for more columns" tabindex="0"><table aria-label="Internship companies"><thead></thead><tbody></tbody></table><div class="empty" id="noCo" hidden>No matching companies. <button class="box" onclick="resetCompanies()">Clear filters</button></div></div>
 <small>Check Applied for applications made outside Orbit. Tracked submissions count automatically. Select a company to manage its roles. Changes stay in this browser.<br>Locations include hiring sites. Leadership details can change. Careers opens the employer’s listings. LinkedIn searches are labeled separately from profile links.</small>
 </section>
-<dialog><form method="dialog"><div class="row between"><h2>Filters</h2><button class="icon" value="cancel" aria-label="Close">✕</button></div><label>Education<select class="box"><option value="">Any level</option><option>Graduate</option><option>Not specified</option><option>Bachelor</option><option>Master</option><option>PhD</option><option>Final year</option><option>Open level</option></select></label><label>Specialty<select class="box" id="focus"><option value="">All specialties</option><option value="r">Robotics</option><option value="ml">ML for robotics</option><option value="a">Automation</option><option value="h">Hardware</option><option value="p">PCB design</option><option value="d">Chip design</option><option value="s">Software</option><option value="e">Embedded & firmware</option><option value="c">Controls</option><option value="v">Computer vision</option><option value="ai">AI & ML</option><option value="l">FPGA / RTL</option><option value="i">Analog IC</option><option value="y">Physical design</option><option value="t">Test & validation</option><option value="m">Mechatronics</option><option value="w">Power electronics</option><option value="f">RF & telecom</option><option value="b">Biomedical</option><option value="q">Quant & trading</option><option value="j">Investing</option><option value="k">Fintech</option><option value="pm">Operations</option><option value="data">Data analytics</option><option value="marketing">Marketing</option><option value="design3d">3D design</option></select></label><label>Duration<select class="box" id="duration"><option value="">Any duration</option></select></label><label>Added to Orbit<select class="box"><option value="">All batches</option><option>Outsight · 30 Dec 2026</option><option value="Engineering 150">New · Engineering 150</option><option value="Humanoid Robotics 35">New · Humanoid Robotics 35</option><option value="23 Dec 2026">Previous 30 · Dec 23</option><option value="22 Dec 2026">Original 12 · Dec 22</option></select></label><label>Application channel<select class="box" id="channel"><option value="">All channels</option></select></label><div class="row between"><button value="clear">Reset all</button><button class="primary" value="apply">Show results</button></div></form></dialog><dialog id="coDialog" aria-labelledby="coTitle"></dialog><div id="toast" role="status" hidden></div>
+<dialog><form method="dialog"><div class="row between"><h2>Filters</h2><button class="icon" value="cancel" aria-label="Close">✕</button></div><label>Education<select class="box"><option value="">Any level</option><option>Graduate</option><option>Not specified</option><option>Bachelor</option><option>Master</option><option>PhD</option><option>Final year</option><option>Open level</option></select></label><label>Specialty<select class="box" id="focus"><option value="">All specialties</option><option value="r">Robotics</option><option value="ml">ML for robotics</option><option value="a">Automation</option><option value="h">Hardware</option><option value="p">PCB design</option><option value="d">Chip design</option><option value="s">Software</option><option value="e">Embedded & firmware</option><option value="c">Controls</option><option value="v">Computer vision</option><option value="ai">AI & ML</option><option value="l">FPGA / RTL</option><option value="i">Analog IC</option><option value="y">Physical design</option><option value="t">Test & validation</option><option value="m">Mechatronics</option><option value="w">Power electronics</option><option value="f">RF & telecom</option><option value="b">Biomedical</option><option value="q">Quant & trading</option><option value="j">Investing</option><option value="k">Fintech</option><option value="pm">Operations</option><option value="data">Data analytics</option><option value="marketing">Marketing</option><option value="design3d">3D design</option></select></label><label>Duration<select class="box" id="duration"><option value="">Any duration</option></select></label><label>Added to Orbit<select class="box"><option value="">All batches</option><option>Internships Radar</option><option>Outsight · 30 Dec 2026</option><option value="Engineering 150">New · Engineering 150</option><option value="Humanoid Robotics 35">New · Humanoid Robotics 35</option><option value="23 Dec 2026">Previous 30 · Dec 23</option><option value="22 Dec 2026">Original 12 · Dec 22</option></select></label><label>Application channel<select class="box" id="channel"><option value="">All channels</option></select></label><div class="row between"><button value="clear">Reset all</button><button class="primary" value="apply">Show results</button></div></form></dialog><dialog id="coDialog" aria-labelledby="coTitle"></dialog><div id="toast" role="status" hidden></div>
+<section id="radar" class="wrap" hidden aria-label="Internships Radar"></section>
+<script src="radar.js"></script>
 <script>
 const $=s=>document.querySelector(s)
 const paths={
+'Internships Radar':'M3 4h14v16H5a2 2 0 0 1-2-2z M17 8h4v10a2 2 0 0 1-2 2h-2M6 8h8M6 12h8M6 16h5',
 Dashboard:'M3 4h18v16H3z M3 9h18M10 9v11M3 14h18',
 out:'M6 18 18 6M7 6h11v11',
 Explore:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M16 8l-2.6 5.4L8 16l2.6-5.4Z',
@@ -1623,7 +1646,36 @@ const outsight=[
   "cv": "Optimized [scene] by reducing triangles by [X]% while preserving visual detail."
  }
 ]
-const jobs=outsight.concat(additions,companyAdditions,original)
+const baseJobs=outsight.concat(additions,companyAdditions,original)
+const issues=(window.ORBIT_RADAR||[]).sort((a,b)=>b.date.localeCompare(a.date))
+const clean=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const safeLink=url=>/^(https:\/\/[^\s"<>]+|mailto:[\w.+-]+@[\w.-]+)$/i.test(url)?clean(url):''
+const key=url=>url.replace(/^https?:\/\//,'').split(/[?#]/)[0].replace(/(\/apply)?\/$/,'').replace(/\/apply$/,'')
+const byURL=new Map(baseJobs.map(j=>[key(j.url),j]))
+const featured=new Set()
+function radarID(url){
+ let n=0
+ for(const c of key(url))n=(Math.imul(n,31)+c.charCodeAt(0))>>>0
+ return 990000000000+n
+}
+for(const issue of issues){
+ issue.roles.forEach((r,index)=>{
+  if(!safeLink(r.url)||!r.url.startsWith('https://'))return
+  let job=byURL.get(key(r.url))
+  if(!job){
+   job={id:radarID(r.url),name:r.name,title:clean(r.title),city:clean(r.city.replace(/, [A-Z]{2}, USA$/,', USA')),field:r.field||'Tech',color:'#514497',url:clean(r.url.slice(8)),duration:clean(r.timing),age:'Radar · '+issue.date,topics:[...r.topics],batch:'Internships Radar',level:clean(r.level),type:fieldsByCode[r.topics[0]],summary:clean(r.summary),requirements:clean(r.requirements),info:clean(r.company)}
+   byURL.set(key(r.url),job)
+  }
+  r.job=job
+  if(!featured.has(job)){
+   job.radar=issue.date
+   job.radarRole=r
+   if(r.apply?.startsWith('mailto:'))job.channel='Direct email'
+   featured.add(job)
+  }
+ })
+}
+const jobs=[...featured,...baseJobs.filter(j=>!featured.has(j))]
 const channels=['Job board / recruiting platform','Company careers page','Direct email','LinkedIn outreach','Spontaneous application','Employee referral']
 const platformHosts=new Set(['jobs.lever.co','job-boards.greenhouse.io','jobs.ashbyhq.com','nowcoder.com','herp.careers','jobs.pathsdog.com'])
 for(const job of jobs){
@@ -1697,7 +1749,7 @@ $('#allOf').onclick=()=>{anyTopic=false;render()}
 $('#clearTopics').onclick=()=>{picked=[];anyTopic=false;render()}
 function reset(){industry="";picked=[];anyTopic=false;expandTopics=false;q.value=sector.value=place.value='';extra.fill('');sort.selectedIndex=0;render()}
 function go(p){
- if(p===3||location.hash==='#dashboard')history.replaceState(null,'',p===3?'#dashboard':location.pathname+location.search)
+ if(p===4){if(location.hash!=='#radar'){location.hash='radar';return}}else if(p===3||location.hash)history.pushState(null,'',p===3?'#dashboard':location.pathname+location.search)
  page=p;tab=0;current=-1;document.body.classList.remove('detail');reset();scrollTo(0,0)}
 function closeDetail(){document.body.classList.remove('detail');scrollTo(0,scrollPos)}
 function openJob(id){panel.scrollTop=0;current=id;tab=0;if(mobile.matches){scrollPos=scrollY;document.body.classList.add('detail');scrollTo(0,0)}render()}
@@ -1730,9 +1782,10 @@ function stage(v){
 }
 function inCurrentView(j){return page===0?!submitted(state.stage[j.id]):page===1?state.saved.includes(j.id):state.stage[j.id]}
 function render(){
-$('nav').innerHTML=['Explore','Saved','Applications','Dashboard'].map((n,i)=>`<button class="${i===page?'active':''}" onclick="go(${i})">${icon(n)}${n}</button>`).join('')
-document.body.classList.toggle('dashboard',page===3)
+$('nav').innerHTML=['Explore','Saved','Applications','Dashboard','Internships Radar'].map((n,i)=>`<button class="${i===page?'active':''}" onclick="go(${i})">${icon(n)}${n}</button>`).join('')
+document.body.classList.toggle('dashboard',page>=3)
 $('#board').hidden=page!==3
+radar.hidden=page!==4;if(page===4){showRadar();return}
 if(page===3){
  $('h1').textContent='Company dashboard'
  $('.hero p').textContent='Track your applications and explore the companies hiring across Orbit.'
@@ -1742,7 +1795,7 @@ $('h1').textContent=['Explore internships','Saved internships','Applications'][p
 $('.hero p').textContent=['Tech, finance and medtech · Explore by specialty','Your shortlist, ready when you are.','Keep track of every application and next step.'][page]
 let n=extra.filter(Boolean).length
 $('#filters').innerHTML=icon('filter')+'Filters'+(n?' ('+n+')':'')
-let pool=jobs.filter(j=>inCurrentView(j)&&(!sector.value||sector.value===j.field)&&j.city.endsWith(place.value)&&extra.every((v,i)=>!v||(i===0?j.level.includes(v):i===1?j.topics.includes(v):v===[j.level,j.type,j.duration,j.batch,j.channel][i]))&&q.value.toLowerCase().trim().split(/\s+/).every(w=>[j.name,j.title,j.field,j.city,j.summary,j.requirements,j.type,j.level,j.age,j.info,...j.topics.map(k=>fieldsByCode[k]),state.stage[j.id]].join(' ').toLowerCase().includes(w)))
+let pool=jobs.filter(j=>inCurrentView(j)&&(!sector.value||sector.value===j.field)&&j.city.endsWith(place.value)&&extra.every((v,i)=>!v||(i===0?j.level.includes(v):i===1?j.topics.includes(v):i===3&&v==='Internships Radar'?!!j.radar:v===[j.level,j.type,j.duration,j.batch,j.channel][i]))&&q.value.toLowerCase().trim().split(/\s+/).every(w=>[j.name,j.title,j.field,j.city,j.summary,j.requirements,j.type,j.level,j.age,j.info,j.radar?'Internships Radar '+j.radar:'',...j.topics.map(k=>fieldsByCode[k]),state.stage[j.id]].join(' ').toLowerCase().includes(w)))
 renderTopics(pool)
 let items=pool.filter(j=>topicMatch(j))
 if(page===2&&sort.selectedIndex===0&&state.latestApplied)items.sort((a,b)=>Number(b.id===state.latestApplied)-Number(a.id===state.latestApplied))
@@ -1763,13 +1816,13 @@ let j=jobs.find(item=>item.id===current),v=state.stage[current]
 panel.innerHTML=`<div class="row intro">${logo(j,true)}<div><h2>${j.title}</h2><span class="sub">${j.name} &nbsp;·&nbsp; ${j.type}</span></div>${bookmark(j)}</div>
 <div class="meta"><span>${icon('pin')}${j.city==='Singapore, Singapore'?'Singapore':j.city}</span><span>${icon('time')}${j.duration}</span><span>${icon('cap')}${j.level}</span></div>
 <div class="jobTopics">${j.topics.map(k=>'<button aria-pressed="'+picked.includes(k)+'" data-topic="'+k+'" onclick="toggleTopic(this.dataset.topic)">'+fieldsByCode[k]+'</button>').join('')}</div>
-<div class="row actions"><a class="primary" target="_blank" rel="noopener noreferrer" href="https://${j.url}#:~:text=Apply%20for%20this%20job">Apply now ${icon('arrow')}</a>
+<div class="row actions"><a class="primary" target="_blank" rel="noopener noreferrer" href="${j.radar?safeLink(j.radarRole.apply||j.radarRole.url):'https://'+j.url+'#:~:text=Apply%20for%20this%20job'}">Apply now ${icon('arrow')}</a>
 ${submitted(v)?'':`<button class="markApplied" onclick="stage('Applied')" title="Mark as applied"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Applied</button>`}
 <label class="box ${submitted(v)?'pick tracked':'statusMenu'}" title="${v||'More statuses'}"><select aria-label="Application status" onchange="stage(this.value)">${stages.map((s,i)=>'<option value="'+(i?s:'')+'" '+(v===s?'selected':'')+'>'+(i?s:v?'Stop tracking':s)+'</option>').join('')}</select>${submitted(v)?icon('down'):'<span aria-hidden="true">•••</span>'}</label></div>
 <div class="row tabs">${['Overview','My notes'].map((s,i)=>'<button class="'+(tab===i?'active':'')+'" onclick="tab='+i+';detail()">'+s+'</button>').join('')}</div>
-${tab?'<textarea aria-label="My notes" placeholder="Questions, contacts, interview prep…"></textarea><small>Notes are stored in this browser only.</small>':`<h3>About the role</h3><div class="copy"><p>${j.summary}</p></div><div class="context"><b>${j.age}</b>${j.info?' · '+j.info:''}</div><h3>${j.batch==='Engineering 150'?'Skills & study level':'Eligibility & skills'}</h3><ul class="copy">${j.requirements.split('|').map(t=>'<li>'+t+'</li>').join('')}</ul><details class="tip"><summary>Before you apply · Practice & CV</summary><div class="copy">${j.batch==='Engineering 150'?'<small>Suggested exercise for '+j.type.toLowerCase()+'. Choose a project related to '+j.name+' and use only results you can demonstrate.</small>':''}<p><b>Try this.</b> ${j.practice}</p><p><b>Show your work.</b> ${j.tip}</p><p><b>CV example</b></p>“${j.cv}”<small>Only use this if it describes your own work. Replace the brackets with real results.</small></div></details>`}
-<small>Application channel · ${j.channel}</small><small>Added ${j.batch==='Engineering 150'?'23 Dec 2026':j.batch} · ${j.name==='Outsight'?'Listed on Lever 30 Dec 2026':'Form checked '+(j.batch==='Humanoid Robotics 35'?'29 Dec 2026':'23 Dec 2026')} · Availability may change.</small>`
-if(!tab){const box=panel.querySelector('details');box.ontoggle=()=>{if(box.open)box.scrollIntoView({block:'nearest'})}}if(tab){let t=$('textarea');t.value=state.notes[current]||'';t.oninput=()=>{state.notes[current]=t.value;persist()}}
+${tab?'<textarea aria-label="My notes" placeholder="Questions, contacts, interview prep…"></textarea><small>Notes are stored in this browser only.</small>':`<h3>About the role</h3><div class="copy"><p>${j.summary}</p></div><div class="context"><b>${j.age}</b>${j.info?' · '+j.info:''}</div><h3>${j.batch==='Engineering 150'?'Skills & study level':'Eligibility & skills'}</h3><ul class="copy">${j.requirements.split('|').map(t=>'<li>'+t+'</li>').join('')}</ul>${j.radar?`<div class="copy"><p>${esc(j.radarRole.timing)} · Pay · ${esc(j.radarRole.pay)}</p><p>Deadline · ${esc(j.radarRole.deadline)}</p><p>${esc(j.radarRole.tip)}</p><a class="box" href="#radar/${j.radar}">Internships Radar · ${issueDate(j.radar)} →</a></div>`:""}${j.practice?`<details class="tip"><summary>Before you apply · Practice & CV</summary><div class="copy">${j.batch==='Engineering 150'?'<small>Suggested exercise for '+j.type.toLowerCase()+'. Choose a project related to '+j.name+' and use only results you can demonstrate.</small>':''}<p><b>Try this.</b> ${j.practice}</p><p><b>Show your work.</b> ${j.tip}</p><p><b>CV example</b></p>“${j.cv}”<small>Only use this if it describes your own work. Replace the brackets with real results.</small></div></details>`:""}`}
+<small>Application channel · ${j.channel}</small><small>Added ${j.batch==='Engineering 150'?'23 Dec 2026':j.batch} · ${j.radar?'Published '+j.radar:j.name==='Outsight'?'Listed on Lever 30 Dec 2026':'Form checked '+(j.batch==='Humanoid Robotics 35'?'29 Dec 2026':'23 Dec 2026')} · Availability may change.</small>`
+if(!tab){const box=panel.querySelector('details');if(box)box.ontoggle=()=>{if(box.open)box.scrollIntoView({block:'nearest'})}}if(tab){let t=$('textarea');t.value=state.notes[current]||'';t.oninput=()=>{state.notes[current]=t.value;persist()}}
 }
 q.oninput=place.onchange=sort.onchange=()=>{tab=0;render()}
 let industry=''
@@ -2442,8 +2495,45 @@ function seeRole(i,k){
 coSearch.oninput=coField.onchange=coStatus.onchange=()=>drawCompanies(true)
 $('#coReset').onclick=resetCompanies
 
-if(location.hash==='#dashboard')page=3
-render()
+const radar=$('#radar')
+const issueDate=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
+function showRadar(){
+ const issue=issues.find(x=>location.hash==='#radar/'+x.date)
+ $('h1').textContent='Internships Radar'
+ $('.hero p').textContent='Weekly engineering briefs · '+issues.length+' editions'
+ if(!issue){
+ radar.innerHTML=issues.map((x,i)=>`<a class="edition" href="#radar/${x.date}">
+ <div><small>${i?'Archive':'Latest edition'} &nbsp; / &nbsp; ${issueDate(x.date)}</small>
+ <h2>${esc(x.title)}</h2><p>${esc(x.intro)}</p>
+ <strong>Read edition →</strong></div>
+ <div class="picks"><small>${x.roles.length} opportunities</small>${x.roles.slice(0,3).map((r,k)=>'<div><b>0'+(k+1)+'</b> '+esc(r.name)+'</div>').join('')}</div></a>`).join('')||'No editions available. Please refresh.'
+ return
+ }
+ radar.innerHTML=`<div class="story"><a href="#radar">← All editions</a>
+ <small>${issueDate(issue.date)} · ${issue.roles.length} opportunities</small><h2>${esc(issue.title)}</h2>
+ <p>${esc(issue.intro)}</p><p class="asof">Listings reflect the publication date. Check each posting for current availability.</p>
+ ${issue.roles.map((r,i)=>`<section><small>${String(i+1).padStart(2,'0')} / ${esc(r.name)}${i<3?' · Top pick':''}</small>
+ <h3>${esc(r.title)}</h3><b>${esc(r.city)} · ${esc(r.timing)}</b>
+ <p>${esc(r.summary)} ${esc(r.company)}</p>
+ <p><b>Qualifications</b> · ${esc(r.requirements)}</p><p><b>Before applying</b> · ${esc(r.tip)}</p>
+ <p><b>Pay</b> · ${esc(r.pay)}<br><b>Deadline</b> · ${esc(r.deadline)}</p>
+ <div class="row"><button class="primary" onclick="radarJob(${r.job.id})">View in Orbit →</button>
+ <a class="box" target="_blank" rel="noopener noreferrer" href="${safeLink(r.url)}">Official posting ↗</a>
+ ${r.apply?'<a class="box" href="'+safeLink(r.apply)+'" target="_blank" rel="noopener noreferrer">Apply ↗</a>':''}</div></section>`).join('')}
+ <a href="#radar">← All editions</a></div>`
+}
+function radarJob(id){
+ history.pushState(null,'',location.pathname+location.search)
+ go(submitted(state.stage[id])?2:0);openJob(id)
+ $('.job.selected')?.scrollIntoView({block:'nearest'})
+}
+function route(){
+ const p=location.hash.startsWith('#radar')?4:location.hash==='#dashboard'?3:0
+ page=p;tab=0;current=-1;document.body.classList.remove('detail');reset();scrollTo(0,0)
+}
+window.addEventListener('hashchange',route)
+route()
+
 // Procedural orbital horizon
 function sky(){
 const c=$('canvas'),ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio,2)
